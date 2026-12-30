@@ -1,6 +1,6 @@
 # Code signing policy
 
-PlotNib 0.14.0 的三个自有 Windows 程序均未签名。0.15.0 是开发候选。当前未获 SignPath Foundation 批准或背书。发布页应标明实际签名状态、签名者和对应版本。SHA-256 用于核对字节，不能单独证明发布者身份。
+PlotNib 0.14.0 和 0.15.0 均为公开预览版。这两个版本的三个自有 Windows 程序均未签名。当前未获 SignPath Foundation 批准或背书。发布页应标明实际签名状态、签名者和对应版本。SHA-256 用于核对字节，不能单独证明发布者身份。
 
 ## 维护者与审批
 

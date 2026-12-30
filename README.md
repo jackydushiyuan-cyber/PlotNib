@@ -4,9 +4,9 @@
 
 *An open-source workbench for CAD design, review and DWG version history. Test changes in a separate copy and choose what to keep in AutoCAD.*
 
-[下载离线演示](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.14.0/PlotNib-0.14.0-Demo.zip) · [下载 Windows 便携版](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.14.0/PlotNib-0.14.0-Windows-x64-portable.zip) · [全部文件与 SHA-256](https://github.com/jackydushiyuan-cyber/PlotNib/releases/tag/v0.14.0) · [贡献指南](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+[下载离线演示](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-Demo.zip) · [Windows 便携版](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-Windows-x64-portable.zip) · [AutoCAD 2024 插件](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-AutoCAD2024-x64.zip) · [全部文件与 SHA-256](https://github.com/jackydushiyuan-cyber/PlotNib/releases/tag/v0.15.0) · [贡献指南](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 
-**开发分支 0.15.0** 正在验证安装包和真实 CAD 加载。上方下载仍指向公开预览 0.14.0。可在新版 CAD 插件中运行 `PLOTNIBBUILD` 查看实际模块版本和 SHA-256。参阅[本机验收](QUALIFICATION.md)和 [Code signing policy](SIGNING.md)。
+**0.15.0 公开预览版**　升级前先核对发行包摘要。已有旧版时，在解压后的 PlotNib 目录运行 `.\install.ps1 -Update`，程序会先备份旧版。重启 AutoCAD 后输入 `PLOTNIBBUILD` 查看实际加载的版本和 DLL 摘要。自有 DLL 和 EXE 尚未签名。参阅[本机验收](QUALIFICATION.md)和 [Code signing policy](SIGNING.md)。
 
 ## 第一次试用
 
@@ -19,7 +19,7 @@
 | 管理版本 | 用 `PLOTNIB` 打开面板。先在练习工程里试试[保存、比较和恢复](项目与工作副本.md)。 |
 | 编译或扩展 | 阅读[从源代码构建](#从源代码构建)，以不依赖 CAD 的回归测试开始。 |
 
-**0.14.0 为首次公开预览。** 插件主要面向 Windows x64 与 AutoCAD 2024，部分 AC1027、AC1032 二维对象支持移动、复制、改字与图块替换。天正原生对象需要对应环境。请先用独立副本试验，工程交付前仍需专业复核。
+插件主要面向 Windows x64 与 AutoCAD 2024，部分 AC1027、AC1032 二维对象支持移动、复制、改字与图块替换。天正原生对象需要对应环境。请先用独立副本试验，工程交付前仍需专业复核。[上一版 0.14.0](https://github.com/jackydushiyuan-cyber/PlotNib/releases/tag/v0.14.0) 仍可下载。
 
 **数据流向**　本机快捷操作和离线演示无需外部模型。调用外部助手或联网检索前请核对将要发送的内容、所用服务和可能发生的费用。不要将真实图纸、图签、密钥或私有会审网址贴到公开 Issue。详见[安全说明](SECURITY.md)与[第三方声明](THIRD_PARTY_NOTICES.md)。
 
