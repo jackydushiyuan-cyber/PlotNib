@@ -31,6 +31,12 @@ namespace PlotNib {
                     Host.Idle-=run;
                     try{
                         if(!File.Exists(path)||File.Exists(reply)||r.expires<DateTime.UtcNow.Ticks)return;
+                        if(r.action=="studio"&&start==Current&&NavQuery.Same(Navigation.Name(Current),r.expectedFile)){
+                            var page=Studio.Open(start,r.show);
+                            Codec.Plain(parent);Codec.Plain(folder);
+                            if(File.Exists(path))Codec.NewFile(reply,Codec.Encode(page));
+                            return;
+                        }
                         if(r.show&&r.action!="state"&&start==Current&&NavQuery.Same(Navigation.Name(Current),r.expectedFile))
                             try{Panel.RevealNavigation();}catch(Exception ex){Say(start,ex.Message);}
                         var a=start==Current&&NavQuery.Same(Navigation.Name(Current),r.expectedFile)

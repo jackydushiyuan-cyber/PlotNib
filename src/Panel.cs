@@ -32,7 +32,7 @@ namespace PlotNib {
         public static void Show(){
             bool first=palette==null;
             if(palette==null){
-                palette=new PaletteSet("PlotNib 图纸协作","PLOTNIB",new Guid("36d128a7-81bc-42f3-a482-37b64a86a9ac"));
+                palette=new PaletteSet("PlotNib 图纸协作","DWGNAV",new Guid("36d128a7-81bc-42f3-a482-37b64a86a9ac"));
                 palette.Style=PaletteSetStyles.ShowAutoHideButton|PaletteSetStyles.ShowCloseButton|PaletteSetStyles.ShowPropertiesMenu;
                 control=new Timeline();palette.Add("版本",control);
                 working=new WorkPanel();palette.Add("工作区",working);

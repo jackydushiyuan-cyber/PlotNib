@@ -32,6 +32,7 @@ function ask(title,message,go){
 }
 function version(n){return 'v'+String(n).padStart(4,'0')}
 async function start(model){
+  if(model.raw.format==='plotnib/studio/1')return startStudio(model);
   const names=['plan','section','front','stair','roof'].map(n=>n+'.dwg');
   const labels=['首层平面图','剖面图','主入口立面图','楼梯详图','屋顶排水图'];
   const files=[...model.sheets.keys()];

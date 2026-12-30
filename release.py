@@ -66,20 +66,20 @@ SOURCE = [
         ConceptPage.cs FurnitureSelection.cs OfficeCatalogue.cs OfficeFurniture.cs
         SetView.cs SetViewCache.cs XrefAudit.cs
         InheritedLinks.cs Journal.cs Ledger.cs ObjectLinks.cs OfficeBrief.cs OfficeCommands.cs OfficeDraft.cs OfficeSymbols.cs AxisLinks.cs AxisReview.cs
-        NavQuery.cs Navigation.cs NavPanel.cs NavBridge.cs
+        NavQuery.cs Navigation.cs NavPanel.cs NavBridge.cs Studio.cs
         Panel.cs Project.cs ProjectCommands.cs ProjectPage.cs ProjectRestore.cs ProjectUI.cs Proposal.cs
         TrialCommands.cs TrialDrawing.cs TrialPlan.cs TrialStore.cs Version.cs WindowCommands.cs WindowEvidence.cs
         WindowMatching.cs WindowReviewModel.cs WindowReviewSession.cs WindowUI.cs WorkCommands.cs Workspace.cs
         Worktrees.cs WorkUI.cs'''),
     *group('web/', '''axis-review.template bindings.js bundle.py criteria.js decode.js geometry.js office-data.js office-rules.js
         concept.py concept.template concept.css concept.js concept-model.js concept-comparison.png
-        set-view.css set-view.py set-canvas.js set-model.js set-app.js set-check.js set-edits.js set.template
+        set-view.css set-view.py set-canvas.js set-model.js set-app.js set-check.js set-edits.js set.template studio.js studio.css
         set-handoff.js set-handoff.css lesson/view.json lesson/comments.json lesson/edits-generic.json
         office-view.js office.css office.js office.py office.template project.js style.css symbols.js symbols.css tasks.js trial.css
         trial.js trial-ui.js vendor/lucide.json view.js window-criteria.js windows.css windows.js workspace.js'''),
     *group('tests/', '''ClosedFixture.cs ClosedOffice.cs ClosedProject.cs HistoryTests.cs ObjectLinksTests.cs NavQueryTests.cs
         ProjectTests.cs WindowEvidenceTests.cs WindowMatchingTests.cs WindowReviewTests.cs
-        set/proxy.cjs decode-ui/test.cjs xref/README.md xref/run.ps1 xref/XrefTests.cs
+        set/proxy.cjs set/studio.cjs decode-ui/test.cjs xref/README.md xref/run.ps1 xref/XrefTests.cs
         public-dwg/run.py public-dwg/samples.json public-dwg/probe.cjs public-dwg/README.md
         criteria.cjs git_baseline.py host.py axis_host.py test_axis_focus.py test_native_route.py test_native_build.py test_native_finish.py office-page.cjs office-review.cjs office_start.py office_workflow.py page.cjs
         furniture-page.cjs furniture_host.py office/test_concept_layouts.py office/concept-model.cjs office/concept-page.cjs
@@ -274,7 +274,7 @@ def check():
     live_inputs=group('src/', '''History.cs Changes.cs Journal.cs Ledger.cs Project.cs ProjectRestore.cs
                                 Worktrees.cs ObjectLinks.cs InheritedLinks.cs''')+group('web/', '''
         set-view.py set.template set-view.css set-handoff.css vendor/lucide.json geometry.js view.js criteria.js
-        trial.js set-model.js set-check.js set-canvas.js set-edits.js set-handoff.js set-app.js''')
+        trial.js set-model.js set-check.js set-canvas.js set-edits.js set-handoff.js set-app.js studio.js studio.css''')
     package = {**{k:data[k] for k in COMMON+live_inputs}, **built}
     check_notices(data)
     check_notices(package)

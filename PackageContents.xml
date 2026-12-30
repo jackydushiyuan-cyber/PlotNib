@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" Name="PlotNib" AppVersion="0.16.0" Author="PlotNib" ProductCode="{593B1A4F-10B1-4E08-B6F5-98AEE2765C3E}" UpgradeCode="{601F3934-6CEC-4B2A-AD09-268D67C1A887}" Description="PlotNib drawing history, visual design variants and cross-sheet review">
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" Name="PlotNib" AppVersion="0.17.0" Author="PlotNib" ProductCode="{84F58F7B-82A7-44CE-9171-024BED96BDC9}" UpgradeCode="{601F3934-6CEC-4B2A-AD09-268D67C1A887}" Description="PlotNib drawing history, visual design variants and cross-sheet review">
   <CompanyDetails Name="PlotNib"/>
   <Components>
     <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.3" SeriesMax="R24.3"/>
-    <ComponentEntry AppName="PlotNib" AppType=".Net" ModuleName="./Contents/v0.16.0/PlotNib.dll" LoadOnAutoCADStartup="True" LoadOnAppearance="False" LoadOnProxy="False" LoadOnCommandInvocation="True">
+    <ComponentEntry AppName="PlotNib" AppType=".Net" ModuleName="./Contents/v0.17.0/PlotNib.dll" LoadOnAutoCADStartup="True" LoadOnAppearance="False" LoadOnProxy="False" LoadOnCommandInvocation="True">
       <Commands GroupName="PLOTNIB">
         <Command Global="DWGCOURSE" Local="DWGCOURSE"/>
         <Command Global="PLOTNIB" Local="PLOTNIB"/>
+        <Command Global="DWGSTUDIO" Local="DWGSTUDIO"/>
         <Command Global="DWGNAV" Local="DWGNAV"/>
         <Command Global="DWGNAVREQUEST" Local="DWGNAVREQUEST"/>
         <Command Global="PLOTNIBBUILD" Local="PLOTNIBBUILD"/>

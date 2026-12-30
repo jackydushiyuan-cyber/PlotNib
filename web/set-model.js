@@ -29,13 +29,15 @@ const SetReviewModel=(()=>{
   }
   function indexed(raw,pin){
     shape(raw,'format project code drawings');
-    must(raw.format==='plotnib/set-view/1'&&hash(raw.project)&&hash(pin)&&typeof raw.code==='string'&&
-      /^p[0-9]{4,10}$/.test(raw.code)&&+raw.code.slice(1)>0&&small(raw.drawings,8),'请选择从 DWGSETVIEW 导出的 1 至 8 张图。');
+    const studio=raw.format==='plotnib/studio/1';
+    must(hash(raw.project)&&hash(pin)&&typeof raw.code==='string'&&small(raw.drawings,8)&&
+      (studio ? raw.drawings.length===1&&safe(raw.code)&&raw.code.length<=255 :
+       raw.format==='plotnib/set-view/1'&&/^p[0-9]{4,10}$/.test(raw.code)&&+raw.code.slice(1)>0),'请选择从 DWGSETVIEW 导出的 1 至 8 张图。');
     const sheets=new Map(),seen=new Set();
     for(const record of raw.drawings){
       shape(record,'version drawing');
       const {version,drawing:d}=record;
-      must(Number.isSafeInteger(version)&&version>0&&version<=2147483647&&d&&safe(d.name)&&d.name.length<=255&&
+      must(Number.isSafeInteger(version)&&(studio?version===0:version>0)&&version<=2147483647&&d&&safe(d.name)&&d.name.length<=255&&
         !/[\\/:\n]/.test(d.name)&&/\.dwg$/i.test(d.name)&&!seen.has(d.name.toUpperCase()),'图纸版本或名称无效，或所选图纸重名。');
       seen.add(d.name.toUpperCase());
       const doc=validateContext({...d,rows:d.rows.map(r=>({...r}))});

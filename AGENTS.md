@@ -1,6 +1,6 @@
 # PlotNib 交互
 
-用户要在 CAD 里看具体位置时，按[原生定位](skills/plotnib/references/navigation.md)直接带到目标并回读状态。已有多个候选时让用户在面板点选。定位不保存、不改图。
+看当前图时按[图纸快查](skills/plotnib/references/navigation.md)在对话侧边栏打开 Studio。先读图名和布局，再通过 WebMCP 聚焦和回读。多个候选让用户点选。明确要求 CAD 内定位时用原生命令。定位不保存、不改图。
 
 先看[技能入口](skills/plotnib/SKILL.md)，用 `status --brief` 接续工程。只查当前任务所需的资料。缺依据且允许联网时，可按[找资料](skills/plotnib/references/lookup.md)自主选站查证。新项目不预设层数、图纸数量或 CAD 工具。外发前核对用户允许发送的数据。只有明确支持温度的接口才传入本次温度。用户未授权的参数保持固定，审查、改图和归档不继承创意采样参数。
 

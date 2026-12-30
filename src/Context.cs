@@ -160,7 +160,7 @@ namespace PlotNib {
             Codec.Require(h.EnsureCurrent().Id==v.Id,"读取时图纸已更新，请重试。");
             return ctx;
         }
-        internal static DrawingContext ReadDatabase(Database db,string name,string sha,Dictionary<string,string> origins){
+        internal static DrawingContext ReadDatabase(Database db,string name,string sha,Dictionary<string,string> origins,string layout=null){
             var ctx=new DrawingContext{name=name,sha=sha,unit=db.Insunits.ToString()};
             int budget=450000;
             using(var t=db.TransactionManager.StartOpenCloseTransaction()){
@@ -185,13 +185,19 @@ namespace PlotNib {
                         locked=layer.IsLocked||layer.IsDependent,off=layer.IsFrozen||layer.IsOff};
                     style[id]=item;ctx.layers.Add(item);
                 }
-                var ms=(BlockTableRecord)t.GetObject(SymbolUtilityServices.GetBlockModelSpaceId(db),OpenMode.ForRead);
+                var space=SymbolUtilityServices.GetBlockModelSpaceId(db);
+                if(layout!=null){
+                    var dict=(DBDictionary)t.GetObject(db.LayoutDictionaryId,OpenMode.ForRead);
+                    space=((Layout)t.GetObject(dict.GetAt(layout),OpenMode.ForRead)).BlockTableRecordId;
+                }
+                var ms=(BlockTableRecord)t.GetObject(space,OpenMode.ForRead);
                 foreach(ObjectId id in ms){
                     Codec.Require(budget>0&&ctx.rows.Count<100000,"当前图纸超出网页预览容量，请用 WBLOCK 导出局部。");
                     var e=t.GetObject(id,OpenMode.ForRead) as Entity;if(e==null||!e.Visible)continue;
                     ContextLayer owner;
                     Codec.Require(style.TryGetValue(e.LayerId,out owner)&&!String.IsNullOrWhiteSpace(owner.name)&&
                         owner.name==e.Layer,"图元 #"+e.Handle+" 引用了无法识别的图层，请在原宿主检查后重新导出。");
+                    if(layout!=null&&(owner.off||e is Viewport))continue;
                     var tag=professional.Inspect(e);
                     var row=new ContextRow{h=e.Handle.ToString(),type=e.GetRXClass().DxfName,layer=e.Layer,
                         guard=tag,partial=tag!=null,locked=tag!=null||owner.locked||e.HasFields};

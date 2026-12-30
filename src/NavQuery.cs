@@ -16,7 +16,7 @@ namespace PlotNib {
         public double x,y;
     }
     public sealed class NavAnswer {
-        public string action,code,message,file,layout;
+        public string action,code,message,file,layout,url;
         public bool ok,reused,unchanged,panelVisible;
         public int pid;
         public string[] selection,documents,layouts;

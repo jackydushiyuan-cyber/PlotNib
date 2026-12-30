@@ -1,0 +1,55 @@
+.studio #work{grid-template-columns:clamp(246px,21vw,340px) minmax(0,1fr) clamp(238px,19vw,310px);grid-template-rows:minmax(0,1fr);min-height:0}
+.studio .mast h1{display:block}.studio .offline{display:flex}
+.studioBadge,.studioKicker{font-size:13px;font-weight:600;color:#345786}
+.studioBadge{background:#edf3ff;padding:4px 10px;border-radius:5px}
+.studio #work nav,.studio #work aside{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:white}
+.studio nav input{margin:18px 16px 12px;min-width:0;height:40px;flex-shrink:0;padding:0 11px;border-radius:6px;border:1px solid #bdc8da;background:#f8faff;font-size:15px}
+.studioSummary{padding:4px 18px 15px;color:#303d55;font-size:15px;font-weight:600;border-bottom:1px solid var(--line)}
+.studioList,.studioDetail{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
+.studioList .studioResult{display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:start;text-align:left;align-items:center;width:100%;gap:6px 10px;padding:16px 18px;border-radius:0;border-bottom:1px solid #e5eaf3;overflow-wrap:anywhere}
+.studioResult strong{font-size:16px;line-height:1.4}
+.studioResult .warn,.studioResult .info{font-size:13px;color:#864508;background:#fff0d1;border-radius:4px;padding:2px 6px;font-weight:600}
+.studioResult .info{background:#e9efff;color:#284c97}
+.studioResult[aria-current=true]{background:#eef4ff;box-shadow:inset 3px 0 var(--teal)}
+.studioDesc,.studioEmpty,.studioLayer,.studioMessage,.studioHint{font-size:14px;line-height:1.65;color:#53617a;overflow-wrap:anywhere}
+.studioDesc{grid-column:1/-1}
+.studioEmpty{padding:18px}
+.studioMore,.studioCad{border-top:1px solid var(--line);text-align:center}
+.studioPager{display:flex;justify-content:space-between;padding:8px 12px}
+.studioPager button,.studioCad button{font-size:15px;font-weight:600}
+.studioDetail,.studioCad{padding:20px}
+.studioDetail h2{margin:6px 0 12px;font-size:21px;font-weight:650}
+.studioDetail p{margin:6px 0 10px;line-height:1.65;overflow-wrap:anywhere}
+.studioIds{display:flex;gap:6px;flex-wrap:wrap}
+.studioHandle{display:block;color:#1446be;background:#edf3ff;padding:5px 9px;text-align:left;overflow-wrap:anywhere;font-size:15px}
+.studioDetail .studioHint{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+.studioCad button{width:100%;border:1px solid var(--line);min-height:41px}
+.studioCad .primary{background:#1954ed;color:#fff;margin-bottom:8px;border:0}
+.studioCad .primary:enabled:hover{background:#113ec5;color:white}
+.studioMessage{margin:8px 0 0;text-align:left}.studioMessage:empty{display:none}
+.studio .status{justify-content:space-between}
+.studio .status button{color:#194dc5}
+.studio #bar{min-width:0;gap:8px;padding:0 12px}.studio #title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio #ver{display:inline;max-width:35%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio .sep{display:none}.studio .zoomGroup{display:flex}
+.studio .surface{background-color:#eff2f7;background-image:radial-gradient(#cbd4e4 .8px,transparent .8px);background-size:16px 16px}
+@media(max-width:1040px){
+.studio #work{grid-template-columns:244px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.studio #work nav{grid-column:1;grid-row:1/3}
+.studio #viewer{grid-column:2;grid-row:1;min-height:0}
+.studio #work aside{grid-column:2;grid-row:2;display:grid;grid-template-columns:1fr 220px;border-top:1px solid var(--line);max-height:26vh}
+.studioCad{padding:12px;border:none;overflow:auto}.studioDetail{padding:12px 18px}.studioDetail h2{font-size:17px;margin:0 0 6px}
+}
+@media(max-width:740px){
+body.studio{overflow:auto;height:auto}
+.studio .mast{padding:0 12px;gap:10px;height:54px;min-height:54px}.studio .logo b{font-size:18px}.studio .mast h1{font-size:15px}
+.studio .offline{font-size:12px}.studioBadge{display:none}
+.studio #work{display:flex;flex-direction:column;min-height:100dvh}
+.studio #viewer{order:1;min-height:320px;height:48dvh;flex:none}
+.studio #work nav{order:2;max-height:38dvh;min-height:185px;flex:none;border:0}
+.studio #work aside{order:3;max-height:none;display:flex;flex-direction:column-reverse;flex:none;border-left:0}
+.studio .studioList{flex:1 1 auto}.studio .studioDetail{flex:none}.studio .studioCad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio .studioCad button{margin:0}.studioMessage{grid-column:1/-1}
+.studio #bar{padding:0 7px}.studio #title{font-size:14px}.studio #zoom{min-width:40px}.studio #fit{margin-left:0}
+.studio nav input{margin:9px 12px 6px}.studioSummary{padding:4px 14px 9px}
+}

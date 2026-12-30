@@ -1,7 +1,7 @@
 # Run with Windows PowerShell 5.1. One request is bound to one running AutoCAD.
 [CmdletBinding()]
 param(
-    [ValidateSet('state','open','layout','locate','go','back','clear')]
+    [ValidateSet('state','open','layout','locate','go','back','clear','studio')]
     [string]$Action='state',
     [string]$Drawing, [string]$Layout, [string]$Handle, [string]$Text,
     [string]$Block, [string]$Query, [int]$ProcessId, [switch]$NoPanel
@@ -68,6 +68,9 @@ public static extern uint GetWindowThreadProcessId(System.IntPtr window, out uin
         return
     }
     $reason='invalid_target'
+    if ($Action -eq 'studio' -and ($Layout -or $Text -or $Block -or $Handle -or $Query -or ($Drawing -and $Drawing -ne $expected))) {
+        throw 'Studio only opens the current drawing and layout. Use go first, then studio.'
+    }
     if ($Action -in 'go','locate','open','layout' -and !$Drawing -and !($Action -eq 'go' -and $Query)) {
         throw 'Pass the exact DWG path returned by state, or an absolute local path for open/go.'
     }
@@ -76,9 +79,10 @@ public static extern uint GetWindowThreadProcessId(System.IntPtr window, out uin
     if ($Action -in 'clear','layout','locate','back' -and $Drawing -and $Drawing -ne $expected) {throw 'This action requires the current drawing.'}
     $reason='plugin_required'
     $manifest=Join-Path $env:APPDATA 'Autodesk\ApplicationPlugins\PlotNib.bundle\PackageContents.xml'
-    if (!(Test-Path -LiteralPath $manifest -PathType Leaf) -or [version]([xml][IO.File]::ReadAllText($manifest)).ApplicationPackage.AppVersion -lt [version]'0.16.0' -or
+    $minimum=if ($Action -eq 'studio') {'0.17.0'} else {'0.16.0'}
+    if (!(Test-Path -LiteralPath $manifest -PathType Leaf) -or [version]([xml][IO.File]::ReadAllText($manifest)).ApplicationPackage.AppVersion -lt [version]$minimum -or
         (Get-Item -LiteralPath $manifest).LastWriteTimeUtc -gt $all[0].StartTime.ToUniversalTime()) {
-        throw 'Install PlotNib 0.16+ and restart AutoCAD before using navigation.'
+        throw "Install PlotNib $minimum or newer and restart AutoCAD before using navigation."
     }
     $folder=Join-Path $env:LOCALAPPDATA 'PlotNib'
     foreach ($part in @($folder,(Join-Path $folder 'Navigation'))) {

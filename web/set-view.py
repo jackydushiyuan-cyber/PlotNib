@@ -43,10 +43,10 @@ def standalone(lesson=None):
             type(value) is str and value.strip() for value in [guide['instructions'],*guide['rules'].values()]):
         raise ValueError('Invalid assistant guide')
     code.append('const handoffGuide='+json.dumps(guide,separators=(',',':'))+';')
-    for filename in ('view.js','criteria.js','trial.js','set-model.js','set-check.js','set-canvas.js','set-edits.js','set-handoff.js','set-app.js'):
+    for filename in ('view.js','criteria.js','trial.js','set-model.js','set-check.js','set-canvas.js','set-edits.js','set-handoff.js','studio.js','set-app.js'):
         code.append(read(filename))
     script='(function(){\n'+'\n'.join(code)+'\n})();'
-    style=read('set-view.css')+'\n'+read('set-handoff.css')
+    style=read('set-view.css')+'\n'+read('set-handoff.css')+'\n'+read('studio.css')
     if '</script' in script.lower() or '</style' in style.lower():
         raise ValueError('Unsafe resource contents')
     return template.replace('@@STYLE@@',style).replace('@@SCRIPT@@',script)

@@ -49,6 +49,7 @@ namespace PlotNib {
             Host.Idle+=Idle;
         }
         public void Terminate(){
+            Studio.Close(null);
             Host.Idle-=Idle;
             var dm=Host.DocumentManager;
             dm.DocumentCreated-=Opened;dm.DocumentToBeDestroyed-=Closing;dm.DocumentActivated-=Activated;
@@ -57,6 +58,7 @@ namespace PlotNib {
         static void Opened(object a,DocumentCollectionEventArgs e){Hook(e.Document);}
         static void Activated(object a,DocumentCollectionEventArgs e){Hook(e.Document);Notify();}
         static void Closing(object a,DocumentCollectionEventArgs e){
+            Studio.Close(e.Document);
             Navigation.Closed(e.Document);
             if(DialogDocument==e.Document)DialogDocument=null;
             var w=docs.Values.FirstOrDefault(x=>x.Doc==e.Document);
@@ -137,6 +139,7 @@ namespace PlotNib {
             }catch(Exception ex){LastError=ex.Message;}
         }
         static void Idle(object o,EventArgs e){
+            Studio.Pump();
             foreach(var w in docs.Values.ToList()){
                 if(w.Pending&&DateTime.UtcNow>=w.Next)Flush(w,false);
                 try{
@@ -229,11 +232,18 @@ namespace PlotNib {
         }
         [CommandMethod("PLOTNIB",CommandFlags.Session|CommandFlags.UsePickSet|CommandFlags.Redraw)]
         public static void Team(){
+            if(!Desktop||Current==null){Navigate();return;}
+            var result=Studio.Open(Current,true);
+            Say(Current,result.message);
+            if(!result.ok)Navigate();
+        }
+        [CommandMethod("DWGSTUDIO",CommandFlags.Session|CommandFlags.UsePickSet|CommandFlags.Redraw)]
+        public static void OpenStudio(){Team();}
+        [CommandMethod("DWGNAV",CommandFlags.Session|CommandFlags.UsePickSet|CommandFlags.Redraw)]
+        public static void Navigate(){
             if(!Desktop){Say(Current,"无界面宿主仅列出记录。请在 AutoCAD 桌面版打开面板。");Versions();return;}
             try{Panel.ShowNavigation();}catch(Exception ex){Say(Current,ex.Message);}
         }
-        [CommandMethod("DWGNAV",CommandFlags.Session|CommandFlags.UsePickSet|CommandFlags.Redraw)]
-        public static void Navigate(){Team();}
         [CommandMethod("DWGTRACK")]
         public static void Track(){
             Run((d,h)=>{Clean(d);var head=h.Enroll();Print(d,head);OpenWork(docs[d.Database],h,head);Say(d,"已启用工作区，改图时自动记步骤，保存时留版本。");});

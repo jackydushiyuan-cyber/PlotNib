@@ -86,6 +86,7 @@ print('Regression interpreter: Python', sys.version.split()[0], 'SQLite', sqlite
     Invoke-RegressionSuite 'Read-only axis context' { & $Python -I -B -X utf8 "$root/tests/test_axis_focus.py" }
     Invoke-RegressionSuite 'Core Console temporary redirect recovery' { & $Python -I -B -X utf8 "$root/tests/test_core_console.py" }
     Invoke-RegressionSuite 'Block selection and draft restoration' { & node "$root/tests/set/selection.cjs" }
+    Invoke-RegressionSuite 'Studio issue detection and WebMCP adapters' { & node "$root/tests/set/studio.cjs" }
     Invoke-RegressionSuite 'Protected objects and missing geometry by sheet' { & node "$root/tests/set/proxy.cjs" }
     Invoke-RegressionSuite 'DWG preflight, diagnostics and cancellation' { & node --test "$root/tests/decode-ui/test.cjs" }
     Invoke-RegressionSuite 'Offline web review' { & node "$root/tests/page.cjs" }

@@ -81,11 +81,15 @@ namespace PlotNib {
             template=template.Replace(Meta,Meta.Replace("\"\"","\""+Codec.Hash(json)+"\""));
             return Utf8.GetBytes(template.Replace(Slot,Slot.Replace("null",data)));
         }
-        internal static byte[] Page(byte[] json){
+        internal static byte[] Page(byte[] json,bool studio=false){
             using(var stream=typeof(Commands).Assembly.GetManifestResourceStream("PlotNib.SetView")){
                 Codec.Require(stream!=null&&stream.Length>0&&stream.Length<=4*1024*1024,
                     "插件缺少整套查看页，请重新构建。");
-                using(var reader=new StreamReader(stream,Utf8,false))return Render(json,reader.ReadToEnd());
+                using(var reader=new StreamReader(stream,Utf8,false)){
+                    var template=reader.ReadToEnd();
+                    if(studio)template=template.Replace("connect-src 'none'","connect-src 'self'");
+                    return Render(json,template);
+                }
             }
         }
         static bool SelfContained(Database db){
