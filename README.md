@@ -1,16 +1,36 @@
 # PlotNib
 
-**在 AutoCAD 里试改图纸，逐项比较，再决定哪些改动进入主稿。** 你可以从一句设计需求开始，也可以圈选现有图元，让助手在独立的 DWG 副本里尝试修改。每个阶段都能回看已记录的版本。
+**图纸改到第八版，也能从第三版接着画。**
 
-*An open-source workbench for CAD design, review and DWG version history. Test changes in a separate copy and choose what to keep in AutoCAD.*
+PlotNib 是一款开源的 AutoCAD 插件，帮你管理整套 DWG 的版本。选中第三版，点「新建工作副本」，就能沿着当时的思路试个新方案。第八版原样保留。
 
-[下载离线演示](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-Demo.zip) · [Windows 便携版](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-Windows-x64-portable.zip) · [AutoCAD 2024 插件](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-AutoCAD2024-x64.zip) · [全部文件与 SHA-256](https://github.com/jackydushiyuan-cyber/PlotNib/releases/tag/v0.15.0) · [贡献指南](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+你可以自己画，也可以圈选一处，让 AI 在副本上试改。**对照两版，挑出想留下的几笔，再把它们带回主稿。**
 
-**0.15.0 公开预览版**　升级前先核对发行包摘要。已有旧版时，在解压后的 PlotNib 目录运行 `.\install.ps1 -Update`，程序会先备份旧版。重启 AutoCAD 后输入 `PLOTNIBBUILD` 查看实际加载的版本和 DLL 摘要。自有 DLL 和 EXE 尚未签名。参阅[本机验收](QUALIFICATION.md)和 [Code signing policy](SIGNING.md)。
+*Version control for AutoCAD drawings. Start a new design from any saved project version, compare AI edits, and keep only the changes you approve.*
+
+[**下载离线演示**](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-Demo.zip) · [Windows 便携版](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-Windows-x64-portable.zip) · [AutoCAD 2024 插件](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.15.0/PlotNib-0.15.0-AutoCAD2024-x64.zip) · [全部文件与 SHA-256](https://github.com/jackydushiyuan-cyber/PlotNib/releases/tag/v0.15.0)
 
 ## 第一次试用
 
-**没有 AutoCAD 也可以先看改图效果。** 把演示包完整解压，用电脑浏览器打开 `first-steps.html`。点「预览示例改动」，对照平面和剖面中的房名。只选用跨图改名，跳过移动桌椅，看看自己的清单里还剩哪些修改。整个练习离线运行，无需账号，不会写入 DWG。
+> 「平面图和剖面图里的房名都改，桌椅还放原位。」
+
+解压离线演示，用浏览器打开 `first-steps.html`，点「预览示例改动」。对照两张图上的 `ADMIN → LOBBY`，在改名建议下点「选用此组」，跳过桌椅移动。清单里就只有两处改名。整个练习无需账号或 AutoCAD，也不会写入 DWG。
+
+## 带一句改图意见来
+
+**第一次贡献，写两句话就够了。** 说说你现在怎么做，再说最想省掉哪一步。
+
+> 「每次发图前，我都得把改过的地方逐个截图、画圈。希望能直接导出一页带圈注的改图清单。」
+
+[写下你的改图场景](https://github.com/jackydushiyuan-cyber/PlotNib/issues/new?template=feature.yml)。用虚构的例子就好，真实图纸请留在本地。
+
+遇到卡点，欢迎[报告问题](https://github.com/jackydushiyuan-cyber/PlotNib/issues/new?template=bug.yml)。想改文档、补样例或写代码，可以从[贡献指南](CONTRIBUTING.md)开始。
+
+如果 PlotNib 帮你省下了一次返工，欢迎给项目点个 **⭐ Star**，让更多画图的人发现它。
+
+## 在自己的项目里使用
+
+**0.15.0 公开预览版**　升级前先核对发行包摘要。已有旧版时，在解压后的 PlotNib 目录运行 `.\install.ps1 -Update`，程序会先备份旧版。重启 AutoCAD 后输入 `PLOTNIBBUILD` 查看实际加载的版本和 DLL 摘要。自有 DLL 和 EXE 尚未签名。参阅[本机验收](QUALIFICATION.md)、[Code signing policy](SIGNING.md)和 [Apache-2.0 许可](LICENSE)。
 
 | 你想做什么 | 从这里开始 |
 | --- | --- |
