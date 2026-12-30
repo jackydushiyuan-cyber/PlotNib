@@ -212,7 +212,8 @@ namespace PlotNib.Assistant {
             Text = "PlotNib  ·  会审助手";
             StartPosition = FormStartPosition.CenterScreen;
             AutoScaleMode = AutoScaleMode.None;
-            Font = new Font("Microsoft YaHei UI", 10f);
+            Font = new Font(Array.Exists(FontFamily.Families, f => f.Name == "Noto Sans SC")
+                ? "Noto Sans SC" : SystemFonts.MessageBoxFont.Name, 10f);
             ForeColor = Ink;
             BackColor = Paper;
             ShowIcon = false;

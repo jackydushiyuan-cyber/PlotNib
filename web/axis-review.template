@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>轴线关联检查 · PlotNib</title>
 <style>
-:root{--ink:#111b30;--blue:#1954ed;--soft:#53617a;--line:#dce1ea;--pale:#edf3ff;--muted:#f6f8fc;--old:#b3520f;--new:#1753d1;font:100%/1.55 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+:root{--ink:#111b30;--blue:#1954ed;--soft:#53617a;--line:#dce1ea;--pale:#edf3ff;--muted:#f6f8fc;--old:#b3520f;--new:#1753d1;font:100%/1.55 "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body,h1,h2,h3,p,figure{margin:0}

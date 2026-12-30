@@ -38,10 +38,10 @@ COMMON = [
     *group('tools/live/', '''live.py assistants.py model_api.py models.md ideas.js ideas.css research.py research.js research.css jobs.py cad_edit.py cad_live.cs Publish.cs
                              design.py course.py course_draw.py course_check.py course_scan.py course_package.py
                              course-ui.js course.css native_route.py native_build.py native_finish.py native-guide.md design.template design.md panel.js panel.css README.md'''),
-    'AGENTS.md', 'tools/core_console.py',
+    'AGENTS.md', 'tools/core_console.py', 'tools/navigation.ps1',
     'README.md', '轴线协作.md', 'Git与图纸版本.md', '项目与工作副本.md', '技术路线与持续验收.md', '五图协作入门.md',
     *group('skills/plotnib/', 'SKILL.md references/assistant.md references/plan.md references/office.md references/trial.md references/course.md'),
-    *group('skills/plotnib/references/', 'start.md building.md edit.md output.md versions.md lookup.md'),
+    *group('skills/plotnib/references/', 'start.md building.md edit.md output.md versions.md lookup.md navigation.md'),
     *group('web/vendor/', 'LUCIDE-LICENSE.txt COPYING.GPLv3'),
     *group('tests/', 'bridge/demo.json design/project.json design/scope.json brief/office-manual.json '
                      'office/seats/README.md set/README.md'),
@@ -66,6 +66,7 @@ SOURCE = [
         ConceptPage.cs FurnitureSelection.cs OfficeCatalogue.cs OfficeFurniture.cs
         SetView.cs SetViewCache.cs XrefAudit.cs
         InheritedLinks.cs Journal.cs Ledger.cs ObjectLinks.cs OfficeBrief.cs OfficeCommands.cs OfficeDraft.cs OfficeSymbols.cs AxisLinks.cs AxisReview.cs
+        NavQuery.cs Navigation.cs NavPanel.cs NavBridge.cs
         Panel.cs Project.cs ProjectCommands.cs ProjectPage.cs ProjectRestore.cs ProjectUI.cs Proposal.cs
         TrialCommands.cs TrialDrawing.cs TrialPlan.cs TrialStore.cs Version.cs WindowCommands.cs WindowEvidence.cs
         WindowMatching.cs WindowReviewModel.cs WindowReviewSession.cs WindowUI.cs WorkCommands.cs Workspace.cs
@@ -76,7 +77,7 @@ SOURCE = [
         set-handoff.js set-handoff.css lesson/view.json lesson/comments.json lesson/edits-generic.json
         office-view.js office.css office.js office.py office.template project.js style.css symbols.js symbols.css tasks.js trial.css
         trial.js trial-ui.js vendor/lucide.json view.js window-criteria.js windows.css windows.js workspace.js'''),
-    *group('tests/', '''ClosedFixture.cs ClosedOffice.cs ClosedProject.cs HistoryTests.cs ObjectLinksTests.cs
+    *group('tests/', '''ClosedFixture.cs ClosedOffice.cs ClosedProject.cs HistoryTests.cs ObjectLinksTests.cs NavQueryTests.cs
         ProjectTests.cs WindowEvidenceTests.cs WindowMatchingTests.cs WindowReviewTests.cs
         set/proxy.cjs decode-ui/test.cjs xref/README.md xref/run.ps1 xref/XrefTests.cs
         public-dwg/run.py public-dwg/samples.json public-dwg/probe.cjs public-dwg/README.md

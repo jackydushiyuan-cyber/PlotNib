@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{--ink:#192e32;--deep:#085d55;--line:#dbe2e0;--muted:#586e71;--tint:#e4f3ee;--warm:#b83e1b;--sea:#096b63}
-html{font:15px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:#f4f6f5}
+html{font:15px/1.5 "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:#f4f6f5}
 body,h1,h2,p{margin:0}
 [hidden]{display:none!important}
 button,select,input,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #cdd9d6;border-radius:8px;max-width:100%}

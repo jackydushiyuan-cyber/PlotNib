@@ -15,6 +15,7 @@ using Color=System.Drawing.Color;
 namespace PlotNib {
     public static class Panel {
         static PaletteSet palette;
+        static NavPanel navigation;
         static Timeline control;
         static WorkPanel working;
         static ProjectPanel project;
@@ -36,6 +37,7 @@ namespace PlotNib {
                 control=new Timeline();palette.Add("版本",control);
                 working=new WorkPanel();palette.Add("工作区",working);
                 project=new ProjectPanel();palette.Add("项目",project);
+                navigation=new NavPanel();palette.Add("定位",navigation);
                 Commands.Changed+=Refresh;
                 Commands.StepsChanged+=UpdateWork;
             }
@@ -45,6 +47,26 @@ namespace PlotNib {
                 if(control.IsHandleCreated)control.BeginInvoke(new Action(()=>{try{FitHistory();}catch(Exception ex){Commands.Say(Commands.Current,ex.Message);}}));
             }
             control.Reload();working.Sync();
+        }
+        internal static void RevealNavigation(){
+            if(palette==null||!palette.Visible)Show();
+            // Keep the result list on screen when focus goes back to the drawing.
+            // A floating palette can obscure the object at the centre of the view.
+            if(palette.AutoRollUp)palette.AutoRollUp=false;
+            if(palette.RolledUp)palette.RolledUp=false;
+            if(palette.Dock==DockSides.None&&(palette.DockEnabled&DockSides.Right)!=0)
+                palette.Dock=DockSides.Right;
+            palette.Activate(3);
+        }
+        internal static void ShowNavigation(NavAnswer answer=null){
+            RevealNavigation();
+            if(answer==null){
+                navigation.SyncFromCad();
+                if(navigation.IsHandleCreated)navigation.BeginInvoke(new Action(navigation.StartSearch));
+            }else{
+                navigation.Display(answer,false,true);
+                answer.panelVisible=palette.Visible&&navigation.Visible&&!palette.RolledUp;
+            }
         }
         public static void ShowWorkspace(){
             Show();palette.Activate(1);working.Sync();
@@ -68,7 +90,7 @@ namespace PlotNib {
                 return file.ShowDialog(control)==DialogResult.OK?file.FileName:null;
         }
         public static bool Confirm(Document doc,Proposal plan) {
-            using(var form=new Form{Text="核对将写入的修改",ClientSize=new Size(690,460),MinimumSize=new Size(465,350),Font=new Font("Microsoft YaHei UI",10),StartPosition=FormStartPosition.CenterParent,ShowInTaskbar=false}) {
+            using(var form=new Form{Text="核对将写入的修改",ClientSize=new Size(690,460),MinimumSize=new Size(465,350),Font=new Font(WorkUI.UiFamily,10),StartPosition=FormStartPosition.CenterParent,ShowInTaskbar=false}) {
                 var head=new Label{Dock=DockStyle.Top,Height=75,Padding=new Padding(12,8,12,0),Text=plan.Title+"    "+plan.Ops.Count+" 项操作\n"+System.IO.Path.GetFileName(doc.Name)+"    确认后保存新版本",AutoEllipsis=true};
                 var body=new TextBox{Multiline=true,ReadOnly=true,BackColor=Color.White,Dock=DockStyle.Fill,ScrollBars=ScrollBars.Vertical,Text=String.Join("\r\n\r\n",plan.Ops.Select((o,i)=>(i+1)+".  "+o.ToString()))};
                 var footer=new FlowLayoutPanel{Dock=DockStyle.Bottom,Height=60,Padding=new Padding(10,9,10,7),FlowDirection=FlowDirection.RightToLeft};
@@ -107,7 +129,7 @@ namespace PlotNib {
         string path,head;
         static Color Ink=Color.FromArgb(28,43,60),Sea=Color.FromArgb(0,104,92);
         static Label Caption(string value,int size,int height,Color c,FontStyle style){
-            return new Label{Dock=DockStyle.Fill,Text=value,Height=height,AutoEllipsis=true,TextAlign=ContentAlignment.MiddleLeft,ForeColor=c,Font=new Font("Microsoft YaHei UI",size,style),Margin=new Padding(1,0,0,0)};
+            return new Label{Dock=DockStyle.Fill,Text=value,Height=height,AutoEllipsis=true,TextAlign=ContentAlignment.MiddleLeft,ForeColor=c,Font=new Font(WorkUI.UiFamily,size,style),Margin=new Padding(1,0,0,0)};
         }
         Button ActionButton(TableLayoutPanel box,int n,string text,string hint,Action run,bool main=false){
             var b=new Button{Dock=DockStyle.Fill,Text=text,UseVisualStyleBackColor=false,FlatStyle=FlatStyle.Flat,Margin=new Padding(2,3,2,3),BackColor=main?Sea:Color.White,ForeColor=main?Color.White:Ink};
@@ -121,7 +143,7 @@ namespace PlotNib {
             for(int i=0;i<2;i++)a.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,50));return a;
         }
         public Timeline(){
-            Font=new Font("Microsoft YaHei UI",9.3f);BackColor=Color.FromArgb(245,248,250);ForeColor=Ink;
+            Font=new Font(WorkUI.UiFamily,9.3f);BackColor=Color.FromArgb(245,248,250);ForeColor=Ink;
             AutoScaleMode=AutoScaleMode.Dpi;
             var grid=new TableLayoutPanel{ColumnCount=1,RowCount=8,Dock=DockStyle.Fill,Padding=new Padding(10,5,10,8),AutoScroll=true};
             grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));

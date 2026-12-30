@@ -57,6 +57,7 @@ namespace PlotNib {
         static void Opened(object a,DocumentCollectionEventArgs e){Hook(e.Document);}
         static void Activated(object a,DocumentCollectionEventArgs e){Hook(e.Document);Notify();}
         static void Closing(object a,DocumentCollectionEventArgs e){
+            Navigation.Closed(e.Document);
             if(DialogDocument==e.Document)DialogDocument=null;
             var w=docs.Values.FirstOrDefault(x=>x.Doc==e.Document);
             if(w!=null)Unhook(w);
@@ -226,11 +227,13 @@ namespace PlotNib {
                 }
             }catch(Exception ex){Say(Current,"PN_BUILD_ERROR "+ex.Message);}
         }
-        [CommandMethod("PLOTNIB",CommandFlags.Session)]
+        [CommandMethod("PLOTNIB",CommandFlags.Session|CommandFlags.UsePickSet|CommandFlags.Redraw)]
         public static void Team(){
             if(!Desktop){Say(Current,"无界面宿主仅列出记录。请在 AutoCAD 桌面版打开面板。");Versions();return;}
-            try{Panel.Show();}catch(Exception ex){Say(Current,ex.Message);}
+            try{Panel.ShowNavigation();}catch(Exception ex){Say(Current,ex.Message);}
         }
+        [CommandMethod("DWGNAV",CommandFlags.Session|CommandFlags.UsePickSet|CommandFlags.Redraw)]
+        public static void Navigate(){Team();}
         [CommandMethod("DWGTRACK")]
         public static void Track(){
             Run((d,h)=>{Clean(d);var head=h.Enroll();Print(d,head);OpenWork(docs[d.Database],h,head);Say(d,"已启用工作区，改图时自动记步骤，保存时留版本。");});

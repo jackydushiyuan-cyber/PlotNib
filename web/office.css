@@ -2,7 +2,7 @@
   --bg:#f5f7f8; --ink:#10212e; --muted:#4d6070; --sea:#00776d; --line:#c3d0db;
   --space:clamp(14px,1.35vw,24px); --body:clamp(16px,1.32vw,21px);
   --small:clamp(15px,1.12vw,18px);
-  color:var(--ink);background:var(--bg);font:var(--body)/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  color:var(--ink);background:var(--bg);font:var(--body)/1.5 "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
   font-variant-numeric:tabular-nums;
 }
 *{box-sizing:border-box}
@@ -41,7 +41,7 @@ h1{font-size:clamp(30px,2.62vw,42px);letter-spacing:.012em;line-height:1.26}
 .inspector{padding:var(--space);align-self:stretch}
 .section-head,.caption{justify-content:space-between}
 h2{font-size:1.21em;font-weight:650;line-height:1.38}
-.small,.spec-actions button{font:500 var(--small)/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;padding:.32em .82em}
+.small,.spec-actions button{font:500 var(--small)/1.5 "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;padding:.32em .82em}
 #fields{display:grid;gap:clamp(13px,2.25vh,24px);margin-top:clamp(20px,3.3vh,35px)}
 #fields label{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:3px;white-space:nowrap}
 .value{position:relative;display:flex;align-items:center}

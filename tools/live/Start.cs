@@ -10,7 +10,7 @@ class LiveStart {
         var ink=Color.FromArgb(21,35,59);
         var blue=Color.FromArgb(36,93,235);
         var tint=Color.FromArgb(237,244,255);
-        using(var regular=new Font("Microsoft YaHei UI",9.5f))
+        using(var regular=new Font(Array.Exists(FontFamily.Families,f=>f.Name=="Noto Sans SC")?"Noto Sans SC":SystemFonts.MessageBoxFont.Name,9.5f))
         using(var bold=new Font(regular.FontFamily,11,FontStyle.Bold))
         using(var heading=new Font(regular.FontFamily,16,FontStyle.Bold))
         using(var form=new Form {

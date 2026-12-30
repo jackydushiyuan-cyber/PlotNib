@@ -1,4 +1,4 @@
-:root{--ink:#111b30;--teal:#1954ed;--soft:#53617a;--line:#dce1ea;--mint:#eaf2ff;--nav:#172544;--head:56px;--bottom:44px;font:100%/1.5 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+:root{--ink:#111b30;--teal:#1954ed;--soft:#53617a;--line:#dce1ea;--mint:#eaf2ff;--nav:#172544;--head:56px;--bottom:44px;font:100%/1.5 "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 body{--reading:1rem;--tip:.9375rem;--identifier:.84rem}
 body.largeText{--reading:1.1875rem;--tip:1.125rem;--identifier:1rem}
 *{box-sizing:border-box}
@@ -109,7 +109,7 @@ textarea{display:block;resize:vertical;border:1px solid #c2ccd9;border-radius:5p
 .assistantReply strong{display:block;font-size:var(--tip);overflow-wrap:anywhere}
 .assistantReply p{font-size:var(--reading);line-height:1.6;user-select:text}
 .assistantReply .folded{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
-.noteTargets{display:block;font:var(--identifier)/1.5 Consolas,"Microsoft YaHei UI",monospace;color:var(--soft);overflow-wrap:anywhere}
+.noteTargets{display:block;font:var(--identifier)/1.5 Consolas,"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei UI",monospace;color:var(--soft);overflow-wrap:anywhere}
 .noteActions{display:flex;gap:6px;align-items:center;margin-top:4px}
 .noteActions .locate{font-weight:600;padding-left:0}
 .tools button{white-space:nowrap;padding:4px 3px;gap:5px}

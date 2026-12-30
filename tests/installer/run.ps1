@@ -175,7 +175,7 @@ try {
     Assert-InstallResult ($version -match '^[0-9]+\.[0-9]+\.[0-9]+$' -and [version]$version -gt [version]'0.10.0') 'Expected a newer PlotNib release.'
     Assert-InstallResult ($xml.ProductCode -and $xml.ProductCode -ne '{0EE0532C-7F19-46DD-8FCC-E45737F0E8D2}') 'Reused product code from 0.10.0.'
     $branded = New-InstallerFixture 'PlotNib' $version -UseReleaseManifest
-    foreach ($previousVersion in '0.9.0','0.10.0','0.10.1','0.11.0','0.12.0','0.13.1','0.14.0') {
+    foreach ($previousVersion in '0.9.0','0.10.0','0.10.1','0.11.0','0.12.0','0.13.1','0.14.0','0.15.0') {
         $legacy = New-InstallerFixture "plotnib-$previousVersion" $previousVersion
         $null = & $legacy
         $null = & $branded -Update

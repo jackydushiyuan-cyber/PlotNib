@@ -138,7 +138,7 @@ function drawRow(ctx,r,s,style,dash){
       ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(z*w/64,-z/64);
       ctx.textAlign=ha===1||ha===4?'center':ha===2?'right':'left';
       ctx.textBaseline=va===2?'middle':va===3?'top':va===1?'bottom':'alphabetic';
-      ctx.font='74px FangSong, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+      ctx.font='74px FangSong, "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei", sans-serif';
       const lines=v.split('\n').slice(0,500);
       for(let i=0;i<lines.length;i++)ctx.fillText(lines[i],0,80*(i-(va===2?(lines.length-1)*.5:va===1?lines.length-1:0)));
       ctx.restore();continue;

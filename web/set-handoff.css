@@ -20,7 +20,7 @@
 .giveItem{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 9px;padding:8px 11px;font-size:var(--reading);line-height:1.55}
 .giveItem+.giveItem{border-top:1px solid #d4e7e3}
 .giveItem .pin{width:22px;height:22px;font-size:13px;line-height:22px}
-.giveItem small{grid-column:2;font:var(--identifier)/1.5 Consolas,'Microsoft Yahei UI',monospace;color:#31545c}
+.giveItem small{grid-column:2;font:var(--identifier)/1.5 Consolas,'Noto Sans SC','Noto Sans CJK SC','Source Han Sans SC','思源黑体','Microsoft Yahei UI',monospace;color:#31545c}
 #giveSummary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 #handoff #givePrivacy{font-size:var(--tip)}
 #giveRetry{font-size:var(--reading);color:var(--teal);border:1px solid #9dccc4;margin-top:8px;padding:7px 12px}
@@ -31,7 +31,7 @@
 #giveId[aria-invalid=true]{border-color:#a44029}
 #handoff input:focus-visible,#handoff summary:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 #giveSource label{font-size:var(--tip);margin-top:8px}
-#giveJson,#givePaste,#giveManual{font:var(--tip)/1.6 Consolas,'Microsoft Yahei UI',monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;max-width:100%}
+#giveJson,#givePaste,#giveManual{font:var(--tip)/1.6 Consolas,'Noto Sans SC','Noto Sans CJK SC','Source Han Sans SC','思源黑体','Microsoft Yahei UI',monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;max-width:100%}
 #giveJson{max-height:min(220px,30vh);overflow:auto;background:#f2f6f7;padding:12px;margin:12px 0 0;user-select:text}
 #givePaste{height:clamp(100px,18vh,175px);min-height:96px;font-size:var(--reading)}
 .giveButtons{flex-wrap:wrap;gap:9px}
@@ -43,7 +43,7 @@
 #giveFeedback.bad{background:#fcf0e9;color:#8e301b}
 #handoff #giveStatus{margin:0;font-size:var(--reading);white-space:pre-line;line-height:1.6}
 .rangeRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;margin-top:4px}
-.rangeRow strong{font-family:Consolas,"Microsoft YaHei UI",monospace;overflow-wrap:anywhere}
+.rangeRow strong{font-family:Consolas,"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei UI",monospace;overflow-wrap:anywhere}
 .rangeRow:last-child{color:#06574d}
 #giveFeedback #giveRetry{width:100%;background:white;border-color:#b76f58;color:#83301c;font-weight:600}
 #giveSummary:has(.giveItem:nth-child(2):last-child){max-height:min(50dvh,460px)}

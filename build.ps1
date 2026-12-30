@@ -40,6 +40,11 @@ if ([IO.Path]::GetTempPath().Length -gt $outDir.Length) {
 }
 $argsCommon = @('/nologo','/codepage:65001','/utf8output','/optimize+','/platform:x64','/reference:System.Runtime.Serialization.dll','/reference:System.Xml.Linq.dll')
 if (-not $CompileOnly) {
+$navTest = Join-Path $outDir 'NavQueryTests.exe'
+& $csc @argsCommon /target:exe "/out:$navTest" "$PSScriptRoot\src\NavQuery.cs" "$PSScriptRoot\tests\NavQueryTests.cs"
+if ($LASTEXITCODE) { throw 'Navigation tests could not be compiled.' }
+& $navTest
+if ($LASTEXITCODE) { throw 'Navigation tests failed.' }
 $test = Join-Path $outDir 'HistoryTests.exe'
 & $csc @argsCommon /target:exe "/out:$test" "$PSScriptRoot\src\History.cs" "$PSScriptRoot\src\Proposal.cs" "$PSScriptRoot\src\Changes.cs" "$PSScriptRoot\src\Journal.cs" "$PSScriptRoot\src\Ledger.cs" "$PSScriptRoot\tests\HistoryTests.cs"
 if ($LASTEXITCODE) { throw 'Tests could not be compiled.' }

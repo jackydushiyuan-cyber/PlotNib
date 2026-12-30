@@ -25,7 +25,7 @@ function courseCanvas(m,large=false){
     box(a,b,u,v,color,'#48617f')
   }
   for(const d of m.desks)box(...d,'#829ab7','#69809f');
-  c.font='500 32px "Microsoft YaHei", sans-serif';c.textBaseline='middle';c.textAlign='center';
+  c.font='500 32px "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei", sans-serif';c.textBaseline='middle';c.textAlign='center';
   for(const room of m.rooms){
     const [a,b,u,v]=room.box,name=room.name;
     c.fillStyle='#193754';c.fillText(name.replace('卫生间','卫').replace('办公室','办公'),X((a+u)/2),Y(room.label[1]),(u-a)*.026)
@@ -44,7 +44,7 @@ function courseCanvas(m,large=false){
     }
   }
   for(const xx of m.x)box(xx-90,-100,xx+90,100,'#1c334a',null);
-  c.fillStyle='#5b7391';c.font='30px "Microsoft YaHei", sans-serif';
+  c.fillStyle='#5b7391';c.font='30px "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei", sans-serif';
   for(let j=1;j<m.x.length;j++)c.fillText(String(m.x[j]-m.x[j-1]),X((m.x[j]+m.x[j-1])/2),706);
   return view
 }

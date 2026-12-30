@@ -1,4 +1,4 @@
-:host{display:block;background:#f5f7f8;color:#182c37;min-height:100vh;font:1rem/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--border:#dbe3e7;--ink:#172f39;--quiet:#395462;--sea:#00665e;--edge:#bd5626;--blue:#2856a2;--mono:Consolas,"SFMono-Regular","Microsoft YaHei",monospace}
+:host{display:block;background:#f5f7f8;color:#182c37;min-height:100vh;font:1rem/1.65 "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--border:#dbe3e7;--ink:#172f39;--quiet:#395462;--sea:#00665e;--edge:#bd5626;--blue:#2856a2;--mono:Consolas,"SFMono-Regular","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei",monospace}
 *{box-sizing:border-box}
 button,input{font:inherit;color:inherit}
 button,summary{cursor:pointer}
@@ -39,7 +39,7 @@ input::placeholder{color:#647581;font-size:13px}
 .record small,.pair small{display:block;overflow-wrap:anywhere;font-size:13px;margin-top:4px}
 .record[aria-pressed=true]{background:#e8f6f3;box-shadow:inset 4px 0 0 var(--sea)}
 .record[aria-pressed=true] b{color:var(--sea)}
-.tag{display:inline-block!important;font:500 12px/1.55 "Microsoft YaHei UI",sans-serif;white-space:nowrap;border-radius:4px;padding:2px 7px}
+.tag{display:inline-block!important;font:500 12px/1.55 "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei UI",sans-serif;white-space:nowrap;border-radius:4px;padding:2px 7px}
 .fit{color:#006257;background:#e1f5ee}
 .diff{color:#a22e27;background:#fcece7}
 .limit{color:#265291;background:#e9f0fc}
@@ -68,7 +68,7 @@ figcaption span:nth-child(3) i{background:none;border:1.5px dashed var(--edge)}
 .span .previous{stroke:var(--edge);stroke-dasharray:5 5;fill:none}
 .span .guide,.span .ruler{stroke:#6b828f;stroke-width:1}
 .span .guide{stroke-dasharray:3 4;opacity:.75}
-.span .none{font:17px "Microsoft YaHei",sans-serif;fill:#294d61}
+.span .none{font:17px "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei",sans-serif;fill:#294d61}
 .reason,.notice,.alert{padding:10px 13px;border-radius:5px;overflow-wrap:anywhere;margin:13px 0}
 .notice,.alert{color:#77470a;background:#fff2db}
 .alert{margin:-2px 0 17px;font-size:13px}
@@ -76,7 +76,7 @@ figcaption span:nth-child(3) i{background:none;border:1.5px dashed var(--edge)}
 .scroll{overflow:auto}
 table{border-collapse:collapse;width:100%;font:14px/1.6 var(--mono);font-variant-numeric:tabular-nums}
 th,td{padding:8px;border-bottom:1px solid #e0e7ea;min-width:56px;text-align:right}
-th{font:500 13px "Microsoft YaHei UI",sans-serif;color:#536974;white-space:nowrap}
+th{font:500 13px "Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei UI",sans-serif;color:#536974;white-space:nowrap}
 th:first-child{text-align:left;padding-left:2px}
 td:last-child{overflow-wrap:anywhere;max-width:145px}
 thead{background:#f8fafb}
@@ -116,7 +116,7 @@ summary svg{vertical-align:-3px}
 .rule-conflicts p,.rule-conflicts details{margin-top:6px}
 .rule-conflicts summary{color:inherit}
 .meta{margin-top:22px;font:13px/1.65 var(--mono);overflow-wrap:anywhere}
-.meta summary{font-family:"Microsoft YaHei",sans-serif;color:#48616e;margin-bottom:6px}
+.meta summary{font-family:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","思源黑体","Microsoft YaHei",sans-serif;color:#48616e;margin-bottom:6px}
 .nodata,.empty{padding:48px 10px;text-align:center;color:var(--quiet)}
 .empty h2{margin:10px auto 4px;color:var(--ink)}
 main .alert{margin-top:12px;line-height:1.7}
