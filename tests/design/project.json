@@ -1,0 +1,121 @@
+{
+  "schema": "spec-project/1",
+  "id": "pSynthetic",
+  "rev": "rDemo1",
+  "variant": "blank",
+  "name": "五层办公楼演示，所有条件均为虚构测试数据",
+  "updated": "2026-01-01T00:00:00.000Z",
+  "release": "",
+  "baseline": [],
+  "sources": [
+    {
+      "id": "course",
+      "title": "合成测试 course，无实际规范效力",
+      "code": "DEMO-course",
+      "kind": "课程文档",
+      "issuer": "",
+      "url": "",
+      "effective": "",
+      "scope": "仅用于离线单元测试，非真实标准或课设要求。",
+      "origin": "user",
+      "status": "verified",
+      "level": 2,
+      "enabled": true,
+      "file": null,
+      "entries": [
+        {
+          "id": "test_course",
+          "ref": "合成用例 course",
+          "text": "完全虚构的数值条件，仅用于检验优先级和结果隔离。",
+          "kind": "测试条件",
+          "verified": true,
+          "origin": "user",
+          "level": 5,
+          "rule": {
+            "key": "window_width_mm",
+            "label": "测试窗宽",
+            "unit": "mm",
+            "op": "eq",
+            "value": 1500,
+            "mandatory": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": "合成测试 engineering，无实际规范效力",
+      "code": "DEMO-engineering",
+      "kind": "国家规范",
+      "issuer": "",
+      "url": "",
+      "effective": "",
+      "scope": "仅用于离线单元测试，非真实标准或课设要求。",
+      "origin": "user",
+      "status": "verified",
+      "level": 4,
+      "enabled": true,
+      "file": null,
+      "entries": [
+        {
+          "id": "test_engineering",
+          "ref": "合成用例 engineering",
+          "text": "完全虚构的数值条件，仅用于检验优先级和结果隔离。",
+          "kind": "测试条件",
+          "verified": true,
+          "origin": "user",
+          "rule": {
+            "key": "window_width_mm",
+            "label": "测试窗宽",
+            "unit": "mm",
+            "op": "min",
+            "value": 1600,
+            "mandatory": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "candidate",
+      "title": "合成测试 candidate，无实际规范效力",
+      "code": "DEMO-candidate",
+      "kind": "行业标准",
+      "issuer": "",
+      "url": "",
+      "effective": "",
+      "scope": "仅用于离线单元测试，非真实标准或课设要求。",
+      "origin": "ai",
+      "status": "pending",
+      "level": 5,
+      "enabled": true,
+      "file": null,
+      "entries": [
+        {
+          "id": "test_candidate",
+          "ref": "合成用例 candidate",
+          "text": "完全虚构的数值条件，仅用于检验优先级和结果隔离。",
+          "kind": "测试条件",
+          "verified": false,
+          "origin": "ai",
+          "rule": {
+            "key": "window_width_mm",
+            "label": "测试窗宽",
+            "unit": "mm",
+            "op": "max",
+            "value": 1200,
+            "mandatory": false
+          }
+        }
+      ]
+    }
+  ],
+  "items": {},
+  "targets": {},
+  "conditions": {},
+  "values": {
+    "window_width_mm": 888
+  },
+  "notes": [
+    "故意填入 888 作为工作台示例输入，实际核查只能使用指定的 CAD 报告。"
+  ]
+}

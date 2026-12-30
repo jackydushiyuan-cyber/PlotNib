@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.cs text eol=lf
+*.css text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf
+*.txt text eol=lf
+*.GPLv3 text eol=lf
+*.yml text eol=lf
+*.png binary

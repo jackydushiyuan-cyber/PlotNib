@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>轴线关联检查 · PlotNib</title>
+<style>
+:root{--ink:#111b30;--blue:#1954ed;--soft:#53617a;--line:#dce1ea;--pale:#edf3ff;--muted:#f6f8fc;--old:#b3520f;--new:#1753d1;font:100%/1.55 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,figure{margin:0}
+body{overflow-wrap:anywhere;background:var(--muted)}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #cdd6e5;background:white;border-radius:6px;padding:6px 12px}
+button:disabled{cursor:default;color:#8993a6;border-color:var(--line)}
+button:not(:disabled):hover{color:var(--blue);background:var(--pale)}
+:focus-visible{outline:3px solid #3972ef;outline-offset:2px}
+code{font:600 .95em/1.6 Consolas,"Courier New",monospace}
+header,.brand,.row,.legend,.tools,.heading,.tag,.file button,.facts,.axes,.rec{display:flex;align-items:center}
+header{background:white;border-bottom:1px solid var(--line);gap:20px;padding:14px max(20px,calc((100% - 1360px)/2))}
+.brand{font:700 26px/1.15 "Segoe UI",Arial,sans-serif;letter-spacing:-.6px;gap:9px;color:#090f1e}
+.brand svg{width:27px;height:34px}
+h1{font-size:19px;font-weight:600;border-inline-start:1px solid var(--line);padding-left:20px}
+header small{margin-left:auto;font-size:.91rem}
+small,.sub,footer,summary{color:var(--soft)}
+main{width:min(1360px,100% - 40px);margin:22px auto}
+.summary,.panel,.file{background:white;border:1px solid var(--line);border-radius:10px;min-width:0}
+.summary{padding:18px 22px;border-left:4px solid var(--accent)}
+.ready{--accent:#137060;--wash:#e5f6f0}
+.review{--accent:#8a4c08;--wash:#fff2db}
+.blocked{--accent:#b72e31;--wash:#ffebec}
+.row,.heading,.tools,.legend,.axes,.facts{flex-wrap:wrap;gap:8px 14px}
+.row{justify-content:space-between}
+.heading{align-items:baseline}
+h2{font-size:1.24rem;line-height:1.5}
+h3{font-size:1.06rem}
+.tag{border-radius:5px;background:var(--wash);color:var(--accent);font-size:.87rem;font-weight:600;padding:3px 9px;white-space:nowrap}
+.axes,.facts,.legend,.sub,.hint,summary,footer{font-size:.92rem}
+.axes{gap:5px 12px;color:var(--soft)}
+#guide{margin-top:8px}
+#guide code,.hint code{color:#123675;background:var(--pale);padding:1px 5px;border-radius:4px}
+.layout{margin-top:16px;display:grid;grid-template-columns:clamp(245px,24%,320px) minmax(0,1fr);align-items:start;gap:16px}
+.file{padding:15px 9px}
+.file h3{padding:0 10px 11px}
+.file button{width:100%;text-align:left;justify-content:space-between;gap:6px;padding:12px 10px;border:0;line-height:1.4;font-size:.96rem}
+.file button span{min-width:0}
+.file button[aria-pressed=true]{background:var(--pale);color:#154ac3;font-weight:600}
+.file button+button{margin-top:4px}
+.file button small{font-size:.82rem;font-weight:400;display:block;margin-top:5px}
+.file button .tag{flex-shrink:0;font-size:.78rem;padding:3px 7px}
+.panel{padding:18px 20px}
+.panel+.panel{margin-top:14px}
+.facts,.sub{color:var(--soft);margin-top:5px}
+.facts b{color:var(--ink);font-weight:600}
+#issues{margin:0;padding:0;list-style:none}
+#issues li{margin-top:12px;padding:10px 14px;color:#802226;border-left:3px solid #bf4146;background:#fff3f3}
+#issues li.review,#issues li.ready{background:#fff7e9;color:#764212;border-color:#c27720}
+.section{border-top:1px solid var(--line);margin-top:17px;padding-top:16px}
+.tools{gap:7px;font-size:.9rem}
+.tools button{padding:5px 11px}
+select{width:100%;margin:12px 0 4px;min-width:0;padding:8px 10px;text-overflow:ellipsis}
+.rec{gap:10px;flex-wrap:wrap;font-weight:600;margin:10px 0 3px}
+.rec .kind{color:#253e68;background:#eef2f8;padding:2px 8px;border-radius:5px;font-size:.875rem}
+#reason{font-size:.95rem;margin:4px 0 14px}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,1fr);align-items:center;gap:18px}
+#plot{min-width:0;background-image:radial-gradient(#d0ddec .8px,transparent .8px);background-size:14px 14px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+#plot svg{width:100%;height:182px;display:block}
+.legend{justify-content:center;gap:8px 20px;font-size:.85rem;margin-top:6px}
+.legend span:before{content:"";display:inline-block;width:19px;vertical-align:middle;border-top:2px solid var(--new);margin-right:7px}
+.legend .old:before{border-top:dashed 2px var(--old)}
+.coords{min-width:0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}
+th,td{padding:8px;border-bottom:1px solid #e7ebf1;vertical-align:top}
+th{background:var(--muted);color:var(--soft);font-size:.86rem;text-align:left;font-weight:500}
+.coords td:first-child{white-space:nowrap}
+.coords th,.coords td{padding:7px 5px}
+.coords td+td,.coords th+th{text-align:right}
+.coords td:nth-child(2),.old{color:var(--old)}
+.coords td:nth-child(3),.new{color:var(--new)}
+#delta{font-size:.94rem;font-weight:600;color:var(--new);padding:0 0 9px}
+.hint{background:var(--muted);padding:11px 13px;margin-top:14px;border-radius:6px}
+details{min-width:0}
+summary{cursor:pointer;color:#26466c;padding:2px 0}
+details+details{margin-top:12px}
+details[open] summary{margin-bottom:10px}
+.scroll{max-height:360px;overflow:auto}
+.scroll th{position:sticky;top:0}
+.scroll table{min-width:520px}
+#sha code{display:block;font-size:.84rem;font-weight:400;word-break:break-all}
+#sha p{margin:10px 0}
+footer{margin:16px 2px}
+#fallback{max-width:780px;margin:2rem auto;padding:15px}
+#switcher{display:none}@media(max-width:1040px){.layout{grid-template-columns:minmax(0,1fr)}.file{padding:8px}.file h3,#files{display:none}#switcher{display:block;margin:0;border:0;font-weight:600;padding:7px 6px}.summary{padding:14px 17px}}
+@media(max-width:700px){header{padding:12px 14px;gap:10px}.brand{font-size:21px;gap:6px}.brand svg{width:21px;height:27px}h1{font-size:1rem;padding-left:10px}header small{font-size:.8rem}main{width:calc(100% - 22px);margin:12px auto}.layout{gap:12px;margin-top:12px}.panel,.summary{padding:13px}.compare{grid-template-columns:minmax(0,1fr);gap:12px}h2{font-size:1.1rem}.axes,.facts{font-size:.87rem}#guide,.hint{font-size:.91rem}.heading{gap:6px 10px}.file button{min-width:136px;max-width:185px;font-size:.88rem}.tools button{min-height:36px}.row{gap:8px}#plot svg{height:155px}.section{padding-top:13px;margin-top:13px}}
+@media print{body{background:white}header,.panel,.summary{padding:8px}main{width:auto;margin:8px}.layout,.compare{display:block}.file,.tools,select{display:none}#plot{margin-top:6px}.scroll{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 40" aria-hidden="true"><path fill="#1954ed" d="M16 0 31 20 17 40V23a3.4 3.4 0 1 0-2 0v17L1 20Z"/></svg>PlotNib</div>
+  <h1>轴线关联检查</h1>
+  <small>本机只读</small>
+</header>
+<p id="fallback" role="status">无法读取检查数据，请在 CAD 中重新检查。</p>
+<main id="report" hidden>
+  <section class="summary" id="summary">
+    <div class="row">
+      <div class="heading"><h2 id="axis"></h2><span class="tag" id="verdict"></span></div>
+      <div class="axes"><span id="position"></span><span id="limit"></span></div>
+    </div>
+    <p id="guide"></p>
+  </section>
+  <div class="layout">
+    <nav class="file" aria-label="切换图纸"><h3>图纸清单</h3><div id="files"></div><select aria-label="选择图纸" id="switcher"></select></nav>
+    <div>
+      <section class="panel">
+        <div class="row"><h2 id="scope"></h2><span id="scopeState" class="tag"></span></div>
+        <div class="facts" id="counts"></div>
+        <ul id="issues"></ul>
+        <section class="section" id="changes">
+          <div class="row"><h3 id="counter"></h3>
+            <div class="tools" id="steps"><button id="prev">上一项</button><button id="next">下一项</button></div>
+          </div>
+          <select aria-label="选择变化对象" id="choice"></select>
+          <div aria-live="polite" aria-atomic="true"><div id="item" class="rec"></div><p id="reason"></p></div>
+          <div class="compare" id="compare">
+            <figure>
+              <div id="plot"></div>
+              <figcaption class="legend"><span class="old" id="oldKey">原范围</span><span class="new" id="newKey">现范围</span>包围框示意</figcaption>
+            </figure>
+            <div class="coords"><p id="delta"></p>
+              <table><thead><tr><th>范围（mm）</th><th>原图</th><th>当前</th></tr></thead><tbody id="positions"></tbody></table>
+            </div>
+          </div>
+          <div id="find" class="hint"></div>
+        </section>
+      </section>
+      <section class="panel">
+        <details id="bindings"><summary id="memberText"></summary><div class="scroll" tabindex="0" role="region" aria-label="登记对象"><table>
+          <thead><tr><th>图纸</th><th>对象</th><th>句柄</th><th>图层</th><th>点序</th><th>偏距（mm）</th></tr></thead>
+          <tbody id="members"></tbody>
+        </table></div></details>
+        <details><summary>文件摘要 · SHA-256</summary><div id="sha"></div></details>
+      </section>
+    </div>
+  </div>
+  <footer>本页保留检查时的结果。保存新改动后，请回到 CAD 重新执行 <code>DWGAXCHECK</code>。所有图形操作都在 CAD 中完成。</footer>
+</main>
+<script type="application/json" id="axis-data">__AXIS_JSON__</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const text = (id, val) => { $(id).textContent = val; };
+  function add(parent, tag, value, cls) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (value != null) el.textContent = value;
+    parent.append(el);
+    return el;
+  }
+  const data = JSON.parse($('axis-data').textContent);
+  const states = {ready:'原版一致', review:'待核对', blocked:'需修正'};
+  const names = {axis:'轴线', column:'柱', wall:'墙', opening:'门窗', dimension:'尺寸', head:'轴号', label:'编号'};
+  const kinds = {move:'平移', changed:'修改', added:'新增', removed:'删除'};
+  const own = (map, key) => Object.prototype.hasOwnProperty.call(map, key);
+  if (!data || !Array.isArray(data.sheets) || !data.sheets.length ||
+      !['X','Y'].includes(data.direction) || ![data.at,data.minimum,data.maximum].every(Number.isFinite)) return;
+  const sheets = data.sheets;
+  for (const s of sheets) {
+    if (!s || typeof s.file !== 'string' || !Array.isArray(s.members) || !Array.isArray(s.changes)) return;
+    if (!own(states,s.status) || s.changes.some(c=>c.kind!=='move')) s.status='blocked';
+    if (s.changes.length && s.status==='ready') s.status='blocked';
+  }
+  const status = !own(states,data.status) || sheets.some(s=>s.status==='blocked') ? 'blocked' :
+    sheets.some(s=>s.status==='review') && data.status==='ready' ? 'blocked' : data.status;
+  const fmt = v => typeof v === 'number' && Number.isFinite(v) ? String(+v.toFixed(5)) : '—';
+  const signed = v => (+v.toFixed(5) > 0 ? '+' : '') + fmt(v);
+  const short = file => file.replace(/\.dwg$/i,'');
+  const total = ss => ss.reduce((n,s)=>n+s.changes.length,0);
+  const badge = (el,s) => { el.className='tag '+s; el.textContent = states[s]; };
+  $('summary').classList.add(status);
+  text('axis',data.axis+' 轴');
+  text('position',data.direction+' = '+fmt(data.at)+' mm');
+  text('limit','登记范围 '+fmt(data.minimum)+' – '+fmt(data.maximum)+' mm');
+  text('verdict',{ready:'整套原版一致',review:'整套待核对',blocked:'整套暂停联动'}[status]);
+  const guide = $('guide');
+  if (status==='blocked') {
+    guide.textContent='本次不能沿用原关联。请先检查问题图纸，修正或重新登记受影响的对象后，再检查整套图。';
+  } else if (status==='review') {
+    guide.append(total(sheets) ? '请核对布局、家具位置与门扇、墙柱的间距。确认后，在 CAD 的 ' : '请核对各图版本、布局和非几何属性。确认后，在 CAD 的 ');
+    add(guide,'code','DWGAXCHECK');
+    guide.append(' 提示下输入 ');
+    add(guide,'code','COPY');
+    guide.append('，生成独立副本。原图保持不变。');
+  } else {
+    guide.textContent='各图文件与登记版本一致。移轴前仍需核对周边构件和允许范围。';
+  }
+  // Each rectangle is the recorded extent of an object, never a rendering of its shape.
+  const extent = b => Array.isArray(b) && b.length===4 && b.every(Number.isFinite)
+    ? [Math.min(b[0],b[2]),Math.min(b[1],b[3]),Math.max(b[0],b[2]),Math.max(b[1],b[3])] : null;
+  function draw(c) {
+    const a=extent(c.before), b=extent(c.after);
+    $('compare').hidden=!(a||b);
+    if (!a && !b) return;
+    $('oldKey').hidden=!a; $('newKey').hidden=!b;
+    $('positions').replaceChildren();
+    ['最小 X','最小 Y','最大 X','最大 Y'].forEach((name,i)=>{
+      const tr=add($('positions'),'tr');
+      for(const value of [name, a ? fmt(a[i]) : '—', b ? fmt(b[i]) : '—']) add(tr,'td',value);
+    });
+    text('delta',c.kind==='move' && a && b ? '位移　X '+signed(b[0]-a[0])+'　Y '+signed(b[1]-a[1])+' mm' : '对象包围框');
+    const plot=$('plot'); plot.replaceChildren();
+    const put=(parent,tag,attrs)=>{
+      const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,String(v));
+      parent.append(e);return e;
+    };
+    const svg=put(plot,'svg',{viewBox:'0 0 360 180','aria-hidden':'true'});
+    const boxes=[a,b].filter(Boolean);
+    const x0=Math.min(...boxes.map(r=>r[0])), y0=Math.min(...boxes.map(r=>r[1]));
+    const x1=Math.max(...boxes.map(r=>r[2])), y1=Math.max(...boxes.map(r=>r[3]));
+    const scale=Math.min(284/Math.max(1,x1-x0),136/Math.max(1,y1-y0));
+    const x=v=>180+(v-(x0+x1)/2)*scale, y=v=>90-(v-(y0+y1)/2)*scale;
+    put(svg,'path',{d:'M22 134V159H47 M19 139L22 134L25 139 M42 156L47 159L42 162',fill:'none',stroke:'#687e98','stroke-width':1.4});
+    for(const p of [[18,129,'Y'],[52,163,'X']]) put(svg,'text',{x:p[0],y:p[1],fill:'#53617a','font-size':12}).textContent=p[2];
+    for(const [r,old] of [[b,false],[a,true]]) {
+      if(!r) continue;
+      const color=old?'#b3520f':'#1753d1';
+      const w=(r[2]-r[0])*scale,h=(r[3]-r[1])*scale;
+      const common={fill:color,'fill-opacity':old ? .04 : .10,stroke:color,'stroke-width':2,'stroke-dasharray':old?'6 4':'none'};
+      if(w<1 && h<1) put(svg,'circle',{cx:x(r[0]),cy:y(r[1]),r:old?5:3,...common});
+      else put(svg,'rect',{x:x(r[0]),y:y(r[3]),width:Math.max(.3,w),height:Math.max(.3,h),...common});
+    }
+  }
+  let events=[], index=0;
+  function show(n) {
+    if(n<0 || n>=events.length) return;
+    index=n;
+    const [s,c]=events[n];
+    $('choice').selectedIndex=n;
+    $('prev').disabled=n===0;
+    $('next').disabled=n===events.length-1;
+    text('counter','对象变化　'+(n+1)+' / '+events.length);
+    const item=$('item'); item.replaceChildren();
+    if (events.length===1 && $('scopeState').hidden) add(item,'span',short(s.file));
+    add(item,'span',own(kinds,c.kind)?kinds[c.kind]:'待核对','kind');
+    add(item,'span',c.name||'未命名对象');
+    add(item,'code','#'+c.handle);
+    add(item,'small','图层 '+(c.layer||'—'));
+    text('reason',c.reason||'');
+    draw(c);
+    const find=$('find'); find.replaceChildren();
+    if (c.kind==='removed') {
+      find.append('该对象已删除。可在原版 '+s.file+' 里按句柄核对原位置。');
+    } else if (/^[0-9A-F]{1,16}$/i.test(c.handle)) {
+      if (status==='review') find.append('要先看图，可在确认提示中输入 N，只保留报告。');
+      find.append('在本次 CAD 会话切到 '+s.file+' 的模型空间，运行 ');
+      add(find,'code','DWGAXFIND'); find.append('，输入句柄 '); add(find,'code',c.handle);
+      find.append(' 定位，也可以直接回车逐项查看当前图中仍存在的变化对象。');
+      if (status==='review') find.append('核对后重新检查即可生成副本。');
+    } else { find.append('请在 CAD 中核对 '+s.file+' 的改动范围。'); }
+  }
+  $('prev').onclick=()=>show(index-1);
+  $('next').onclick=()=>show(index+1);
+  $('choice').onchange=()=>show($('choice').selectedIndex);
+  const buttons=[];
+  $('switcher').onchange=()=>focusSheet(buttons[$('switcher').selectedIndex][0]);
+  function focusSheet(sheet){
+    const ss=sheet?[sheet]:sheets;
+    const local=sheet?sheet.status:status;
+    $('switcher').selectedIndex=buttons.findIndex(([key])=>key===sheet);
+    buttons.forEach(([key,btn])=>btn.setAttribute('aria-pressed', String(key===sheet)));
+    text('scope',sheet?sheet.file:'整套图纸');
+    badge($('scopeState'),local);
+    $('scopeState').hidden=!sheet;
+    const members=ss.flatMap(s=>s.members.map(m=>[s,m]));
+    const ordered=[...ss].sort((a,b)=>Number(b.status==='blocked')-Number(a.status==='blocked'));
+    events=ordered.flatMap(s=>s.changes.map(c=>[s,c]));
+    $('counts').replaceChildren();
+    const stats=[[ss.length,'张图'],[members.length,'个登记对象']];
+    if(events.length || local!=='blocked') stats.push([events.length,'个变化对象']);
+    if(ss.every(s=>Number.isInteger(s.count) && s.count>0)) stats.splice(1,0,[ss.reduce((n,s)=>n+s.count,0),'个模型对象']);
+    for (const [num,unit] of stats) {
+      const segment=add($('counts'),'span');add(segment,'b',num);segment.append(' '+unit);
+    }
+    $('issues').replaceChildren();
+    for(const s of ss){
+      if(s.issue || s.status==='blocked') add($('issues'),'li',(sheet?'':s.file+'　')+(s.issue||'请核对这张图的关联对象。'),s.status);
+    }
+    $('changes').hidden=!events.length;
+    $('choice').replaceChildren();
+    $('steps').hidden=events.length<2;
+    $('choice').hidden=events.length<2;
+    for(const [s,c] of events) add($('choice'),'option',short(s.file)+'　'+(c.name||c.layer||'对象')+'　#'+c.handle);
+    if(events.length)show(0);
+    $('bindings').hidden=!members.length;
+    $('bindings').open=!!members.length&&!events.length;
+    text('memberText','本轴登记对象（'+members.length+'）');
+    $('members').replaceChildren();
+    for(const [s,m] of members) {
+      const tr=add($('members'),'tr');
+      const role=own(names,m.role)?names[m.role]:m.role;
+      for(const value of [short(s.file),m.name?role+' · '+m.name:role,m.handle,m.layer,
+        (m.points||[]).join('、'),(m.offsets||[]).map(fmt).join('、')]) add(tr,'td',value);
+    }
+    const sha=$('sha');sha.replaceChildren();
+    for(const s of ss){
+      const p=add(sha,'p',s.file);
+      add(p,'code','原图　'+(s.base||'—'));add(p,'code','当前　'+(s.sha||'—'));
+    }
+  }
+  for (const s of [null,...sheets]){
+    const ss=s?[s]:sheets;
+    const needCheck=!total(ss)&&(s?s.status:status)==='blocked';
+    add($('switcher'),'option',(s?short(s.file):'整套图纸')+'　·　'+states[s?s.status:status]+(needCheck?'':'　·　'+total(ss)+' 个变化'));
+    const btn=add($('files'),'button');
+    const label=add(btn,'span',s?short(s.file):'整套图纸');
+    add(label,'small',ss.reduce((n,x)=>n+x.members.length,0)+' 个登记 · '+(!total(ss) && (s?s.status:status)==='blocked'?'待复查':total(ss)+' 个变化'));
+    badge(add(btn,'span'),s?s.status:status);
+    buttons.push([s,btn]);
+    btn.onclick=()=>focusSheet(s);
+  }
+  focusSheet(null);
+  $('fallback').hidden=true;
+  $('report').hidden=false;
+})();
+</script>
+</body>
+</html>

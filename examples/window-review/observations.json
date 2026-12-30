@@ -1,0 +1,1283 @@
+{
+  "format": 1,
+  "project": "lab13",
+  "binding": {
+    "W17": {
+      "plan": "9D",
+      "front": "95",
+      "wallPair": [
+        0,
+        1
+      ],
+      "dimension": "A9"
+    },
+    "W18": {
+      "plan": "9F",
+      "front": "97",
+      "wallPair": [
+        1,
+        2
+      ]
+    }
+  },
+  "cuts": {
+    "A": 1650,
+    "B": 3150
+  },
+  "fixedWidth": 1500,
+  "snapshots": {
+    "copy": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "d92d275158373bd6299fc59e476b7ed63cf927acdeff13e2ba10e05659e91141",
+      "dxfSha256": "7f81fea699d666350e2ce37810475142797e79c366616790dbde3e2208a3defc",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "FE": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 2500.0,
+          "right": 4000.0,
+          "mullion": 3250.0,
+          "y": 1800.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "definition": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "a7021ba3028d634ace7f3950b2ae8a5c163ab6c416ff9116abc60ef376dd9a04",
+      "dxfSha256": "22c646eed5ca42a1df3eaeba4bf88ab774e3ca7342386cca630ef5377dc4bf81",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2100.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.4
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5100.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.4
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "dim_text": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "7e09d36eb199009bbde5e9d5f1c8997eeace60382da3cc5f39889d86dbd28b19",
+      "dxfSha256": "cf64ee20b64b0a487832616608999df1456d8c8009f41a52c0cfe3925cc3a949",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "1800",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "drag": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "df091096f330ae863a0170b3fa917a56f8babd26fb7ad385bad84d91b7991bc5",
+      "dxfSha256": "274d48f91a2fae2bad9e8527ab870383a7b9dc018d52867f7f55fae14b44beea",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2580.0,
+          -820.0
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "erase": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "7235704cb665ac7e33a50701e70ece9a3ca44a4a2ae0218d5e9c694a75cdfd6b",
+      "dxfSha256": "523786f22783c9d897bd910d51233a9c23fec7984ce21ce8c5adf5f6c67e51d9",
+      "originX": 0,
+      "blocks": {
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "explode": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "d70576489b9b6379f0dbf5dd119925eabd67b3e015f404aafffdd86842c2a420",
+      "dxfSha256": "cec94599180d72ee68c547206717bbdb87a17bad60ce610eea8ddfa7c3fd084e",
+      "originX": 0,
+      "blocks": {
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 6,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "front": {
+      "sheet": "front",
+      "units": "mm",
+      "sha256": "556c6a33d55ae5822c50cd1498ac18e263f976367d903b496202d32f07ff5ac0",
+      "dxfSha256": "284ca69676cfe61c3cdc44bde2e9dca09f822f94d5cb8497839a619fab1f39d7",
+      "originX": 10000,
+      "blocks": {
+        "95": {
+          "name": "C1_E",
+          "tag": null,
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 900.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "97": {
+          "name": "C1_E",
+          "tag": null,
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 900.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 2,
+      "base": "556c6a33d55ae5822c50cd1498ac18e263f976367d903b496202d32f07ff5ac0"
+    },
+    "front_alt": {
+      "sheet": "front",
+      "units": "mm",
+      "sha256": "fc24a1383a8b64471ce94ab938bb11be86957bbe1c7025a91acadfda40d9b1c4",
+      "dxfSha256": "e6c059260ddd8cba5b381829eaf924043cd83951c03e00d78f1891f3f6e7fb9e",
+      "originX": 10000,
+      "blocks": {
+        "95": {
+          "name": "C1_E",
+          "tag": null,
+          "left": 1500.0,
+          "right": 3200.0,
+          "mullion": 2350.0,
+          "y": 900.0,
+          "mirrored": false,
+          "width": 1700.0,
+          "innerRatio": 0.5
+        },
+        "97": {
+          "name": "C1_E",
+          "tag": null,
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 900.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 2,
+      "base": "556c6a33d55ae5822c50cd1498ac18e263f976367d903b496202d32f07ff5ac0"
+    },
+    "front_move": {
+      "sheet": "front",
+      "units": "mm",
+      "sha256": "5150f1f3935867ca3b1234f8522fc3b35e6c005ed94d0aad80a78c1cba886b00",
+      "dxfSha256": "e0bdc48d8a0c7bf13c46c869f7860a0861981af2533ba613433a9935cdc39036",
+      "originX": 10000,
+      "blocks": {
+        "95": {
+          "name": "C1_E",
+          "tag": null,
+          "left": 1800.0,
+          "right": 3300.0,
+          "mullion": 2550.0,
+          "y": 900.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "97": {
+          "name": "C1_E",
+          "tag": null,
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 900.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 2,
+      "base": "556c6a33d55ae5822c50cd1498ac18e263f976367d903b496202d32f07ff5ac0"
+    },
+    "front_wide": {
+      "sheet": "front",
+      "units": "mm",
+      "sha256": "f35388d24b60791ea73bac53070e4e82df34ad141b208e513ec8488bf3e9b35d",
+      "dxfSha256": "873b3a04b1f37918844463bf81964a56e00f29d49ca6560f516a505ccb56fa6c",
+      "originX": 10000,
+      "blocks": {
+        "95": {
+          "name": "C1_E",
+          "tag": null,
+          "left": 1500.0,
+          "right": 3300.0,
+          "mullion": 2400.0,
+          "y": 900.0,
+          "mirrored": false,
+          "width": 1800.0,
+          "innerRatio": 0.5
+        },
+        "97": {
+          "name": "C1_E",
+          "tag": null,
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 900.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 2,
+      "base": "556c6a33d55ae5822c50cd1498ac18e263f976367d903b496202d32f07ff5ac0"
+    },
+    "mirror": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "78358d1aeb255d883d68a165a1d9e21f80f9de76359f861d5dc55b4f5099703b",
+      "dxfSha256": "9900fa29504933fa1baaa63216b35fff8f8ac0a6c6797b963132e6a4853b62f3",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "FE": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 6600.0,
+          "right": 8100.0,
+          "mullion": 7350.0,
+          "y": 0.0,
+          "mirrored": true,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "move": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "f4c49b8d399649f27c0caaeaa7b84da0c74c2ffb77f51aed178a98d68fd899b7",
+      "dxfSha256": "4376d89a2d389416e691a778bf3ed33b2a420f82d07ae2b7a38b156e7cb95932",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1800.0,
+          "right": 3300.0,
+          "mullion": 2550.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "move_fixed": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "5d2d94939b1109fbb4a168b81e9ad26a5d0a775a633a6acaeefc44115bf060f0",
+      "dxfSha256": "a1be1473aee517e9e57af4050d211426d104e343364f638c95e19f6876fe14c0",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1800.0,
+          "right": 3300.0,
+          "mullion": 2550.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1800.0
+        ],
+        [
+          3300.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1800.0,
+          3300.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2550.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "other": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "3c4e9050f036a9fc77911dbb5467f2f1e9d0910e9630c55aee26a7e3d9ed6067",
+      "dxfSha256": "cbe1b78f1e06e9c8580185848529072fe695ebd0e20936b2fa2c6f7b1bcd2c49",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4200.0,
+          "right": 5700.0,
+          "mullion": 4950.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "plan": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460",
+      "dxfSha256": "e13c952cb3c2a17dfda9b3cbbc234423b7ee699ae89e6151291cb1073f70f114",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "rebuild": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "cd8569a416aac4bc1b1bfd9b207b10a0598c32e56f0cf1a389fb16c809758feb",
+      "dxfSha256": "9b4d034742c3c2b10cf86fef597ee97a90b72ab5438a8d566efa62c713d66fab",
+      "originX": 0,
+      "blocks": {
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "FE": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 2500.0,
+          "right": 4000.0,
+          "mullion": 3250.0,
+          "y": 1800.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "replace": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "006e729256a333e23cf7f4ac74abee982126d930474662ac81f66aa68c4d2ec1",
+      "dxfSha256": "0c04b1ddd19d3e66da12af552f3f10beb02c66a94d67f82b232a95061715fc7b",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 6600.0,
+          "right": 8100.0,
+          "mullion": 7350.0,
+          "y": 0.0,
+          "mirrored": true,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "rollback": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460",
+      "dxfSha256": "e13c952cb3c2a17dfda9b3cbbc234423b7ee699ae89e6151291cb1073f70f114",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "return": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "842b554b2b3d044c83f97d217cfb81a92df5ff53112f41c40a7037ac77deb923",
+      "dxfSha256": "ca7836ce3e3356a04f1da92ea68bca65126dfe0f81e22a37cdc29272cf969c1e",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "sameplace": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "fd09942c03e57e67f70ddb2d3fdb78a6a48691569137cfc3f824fc30a11d5b04",
+      "dxfSha256": "989d62de3f5450b7dbc727543e48a0f8b5410c383dd4370327f9284bb65913f3",
+      "originX": 0,
+      "blocks": {
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        },
+        "FE": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3000.0,
+          "mullion": 2250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "split": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "69d230ebd7850831e80d4da34a32112cab3b8bd6626d188f4de966eeadb56c7f",
+      "dxfSha256": "742de511d36ad77dc35bddcea7df3a186757ce33df495fc86bd327ddfbb4d3f3",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1800.0,
+          "right": 3600.0,
+          "mullion": 2700.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1800.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4200.0,
+          "right": 5700.0,
+          "mullion": 4950.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "wide_fixed": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "70470cf3b0c7ae863bd9fe038c53a358607500f78a66fe826d1e9306db0064d7",
+      "dxfSha256": "eeef652b95dc025f0541d2028e8ae46f7cb36ed00d6bc80ddf22ab390c845b93",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3300.0,
+          "mullion": 2400.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1800.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3300.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3300.0
+        ],
+        "measurement": 1800.0,
+        "text": "<>",
+        "position": [
+          2400.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    },
+    "wide": {
+      "sheet": "plan",
+      "units": "mm",
+      "sha256": "c43e0b8785efa424dfe8fc759f73ee998bc25c8f4ac51d58c5bbdc0292075a10",
+      "dxfSha256": "248ee285f50e4eee7c6afac928ee11a2ed9714426d9bca56db116d52f19fb53c",
+      "originX": 0,
+      "blocks": {
+        "9D": {
+          "name": "C1",
+          "tag": "W17",
+          "left": 1500.0,
+          "right": 3300.0,
+          "mullion": 2400.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1800.0,
+          "innerRatio": 0.5
+        },
+        "9F": {
+          "name": "C1",
+          "tag": "W18",
+          "left": 4500.0,
+          "right": 6000.0,
+          "mullion": 5250.0,
+          "y": 0.0,
+          "mirrored": false,
+          "width": 1500.0,
+          "innerRatio": 0.5
+        }
+      },
+      "lines": 1,
+      "walls": [
+        [
+          0.0,
+          1500.0
+        ],
+        [
+          3000.0,
+          4500.0
+        ],
+        [
+          6000.0,
+          7500.0
+        ]
+      ],
+      "dim": {
+        "ends": [
+          1500.0,
+          3000.0
+        ],
+        "measurement": 1500.0,
+        "text": "<>",
+        "position": [
+          2250.0,
+          -489.9
+        ]
+      },
+      "base": "6f8db852f207913ecce2c5a5187151c13ba15719693a0d58f27281a23b622460"
+    }
+  }
+}

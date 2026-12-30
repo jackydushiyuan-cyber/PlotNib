@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" Name="PlotNib" AppVersion="0.14.0" Author="PlotNib" ProductCode="{2873D577-13CE-4E2E-942D-A3546E4883D8}" UpgradeCode="{601F3934-6CEC-4B2A-AD09-268D67C1A887}" Description="PlotNib drawing history, visual design variants and cross-sheet review">
+  <CompanyDetails Name="PlotNib"/>
+  <Components>
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.3" SeriesMax="R24.3"/>
+    <ComponentEntry AppName="PlotNib" AppType=".Net" ModuleName="./Contents/v0.14.0/PlotNib.dll" LoadOnAutoCADStartup="True" LoadOnAppearance="False" LoadOnProxy="False" LoadOnCommandInvocation="True">
+      <Commands GroupName="PLOTNIB">
+        <Command Global="DWGCOURSE" Local="DWGCOURSE"/>
+        <Command Global="PLOTNIB" Local="PLOTNIB"/>
+        <Command Global="DWGCONCEPT" Local="DWGCONCEPT"/>
+        <Command Global="DWGTIME" Local="DWGTIME"/>
+        <Command Global="DWGTRACK" Local="DWGTRACK"/>
+        <Command Global="DWGPAUSE" Local="DWGPAUSE"/>
+        <Command Global="DWGVERSIONS" Local="DWGVERSIONS"/>
+        <Command Global="DWGTAG" Local="DWGTAG"/>
+        <Command Global="DWGDIFF" Local="DWGDIFF"/>
+        <Command Global="DWGBACK" Local="DWGBACK"/>
+        <Command Global="DWGRESTORE" Local="DWGRESTORE"/>
+        <Command Global="DWGTASK" Local="DWGTASK"/>
+        <Command Global="DWGCONTEXT" Local="DWGCONTEXT"/>
+        <Command Global="DWGAPPLY" Local="DWGAPPLY"/>
+        <Command Global="DWGWORK" Local="DWGWORK"/>
+        <Command Global="DWGCOMMIT" Local="DWGCOMMIT"/>
+        <Command Global="DWGCHANGES" Local="DWGCHANGES"/>
+        <Command Global="DWGLOG" Local="DWGLOG"/>
+        <Command Global="DWGVERIFY" Local="DWGVERIFY"/>
+        <Command Global="DWGFIX" Local="DWGFIX"/>
+        <Command Global="DWGPART" Local="DWGPART"/>
+        <Command Global="DWGBRANCH" Local="DWGBRANCH"/>
+        <Command Global="DWGSWITCH" Local="DWGSWITCH"/>
+        <Command Global="DWGSTEP" Local="DWGSTEP"/>
+        <Command Global="DWGDETAIL" Local="DWGDETAIL"/>
+        <Command Global="DWGPICK" Local="DWGPICK"/>
+        <Command Global="DWGREVERT" Local="DWGREVERT"/>
+        <Command Global="DWGMERGE" Local="DWGMERGE"/>
+        <Command Global="DWGSTAGE" Local="DWGSTAGE"/>
+        <Command Global="DWGSTASH" Local="DWGSTASH"/>
+        <Command Global="DWGUNSTASH" Local="DWGUNSTASH"/>
+        <Command Global="DWGRESUME" Local="DWGRESUME"/>
+        <Command Global="DWGTRACE" Local="DWGTRACE"/>
+        <Command Global="DWGAIMERGE" Local="DWGAIMERGE"/>
+        <Command Global="DWGPROJECT" Local="DWGPROJECT"/>
+        <Command Global="DWGOFFICE" Local="DWGOFFICE"/>
+        <Command Global="DWGAXIS" Local="DWGAXIS"/>
+        <Command Global="DWGAXCHECK" Local="DWGAXCHECK"/>
+        <Command Global="DWGAXFIND" Local="DWGAXFIND"/>
+        <Command Global="DWGSETVIEW" Local="DWGSETVIEW"/>
+        <Command Global="DWGLIVE" Local="DWGLIVE"/>
+        <Command Global="DWGLIBRARY" Local="DWGLIBRARY"/>
+        <Command Global="DWGPINIT" Local="DWGPINIT"/>
+        <Command Global="DWGPCOMMIT" Local="DWGPCOMMIT"/>
+        <Command Global="DWGPSTATUS" Local="DWGPSTATUS"/>
+        <Command Global="DWGPDIFF" Local="DWGPDIFF"/>
+        <Command Global="DWGPAGE" Local="DWGPAGE"/>
+        <Command Global="DWGPVERIFY" Local="DWGPVERIFY"/>
+        <Command Global="DWGPXREF" Local="DWGPXREF"/>
+        <Command Global="DWGPEXPORT" Local="DWGPEXPORT"/>
+        <Command Global="DWGPRESTORE" Local="DWGPRESTORE"/>
+        <Command Global="DWGPRECOVER" Local="DWGPRECOVER"/>
+        <Command Global="DWGWTNEW" Local="DWGWTNEW"/>
+        <Command Global="DWGWTSCAN" Local="DWGWTSCAN"/>
+        <Command Global="DWGWTBASE" Local="DWGWTBASE"/>
+        <Command Global="DWGWTAPPLY" Local="DWGWTAPPLY"/>
+        <Command Global="DWGWTSTATUS" Local="DWGWTSTATUS"/>
+        <Command Global="DWGWTDIFF" Local="DWGWTDIFF"/>
+        <Command Global="DWGWTMERGE" Local="DWGWTMERGE"/>
+        <Command Global="DWGWINSCAN" Local="DWGWINSCAN"/>
+        <Command Global="DWGWINLINES" Local="DWGWINLINES"/>
+        <Command Global="DWGWINREVIEW" Local="DWGWINREVIEW"/>
+        <Command Global="DWGWINLINK" Local="DWGWINLINK"/>
+        <Command Global="DWGWINRELINK" Local="DWGWINRELINK"/>
+        <Command Global="DWGWINCHECK" Local="DWGWINCHECK"/>
+        <Command Global="DWGWINUNLINK" Local="DWGWINUNLINK"/>
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>

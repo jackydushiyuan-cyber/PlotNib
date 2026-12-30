@@ -1,0 +1,204 @@
+/* The inspector owns the right column only. The snapshot stays interactive. */
+#liveDesign,#liveJobs {margin:0;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;padding:7px 9px;display:inline-flex;gap:8px;align-items:center}
+#liveDesign {margin-left:auto;border-radius:5px}
+#liveDesign i{font-size:17px}
+#liveDesign:hover,#liveJobs:hover{background:#edf3ff;color:var(--teal)}
+#liveJobs.lvBusy{color:var(--teal)}
+#liveJobs.lvBusy::before {content:"";display:block;width:8px;height:8px;border-radius:50%;background:#2463ff}
+#work:has(#liveDialog[open]) {grid-template-columns:minmax(0,1fr) clamp(400px,34vw,548px);grid-template-rows:minmax(0,1fr)}
+#work:has(#liveDialog[open]) :is(nav,aside),#work:has(.lens) #viewer{display:none}
+#work:has(#liveDialog[open]) #viewer{pointer-events:none}
+#liveDialog {position:static;inset:auto;padding:0;width:100%;height:100%;max-width:none;max-height:none;min-height:0;
+  border-left:1px solid var(--line);border-radius:0;overflow:hidden;box-shadow:none;margin:0;
+  font-size:var(--reading);line-height:1.5;overflow-wrap:anywhere}
+#liveDialog[open]{display:flex;flex-direction:column}
+.lens{min-width:0;min-height:0;display:grid;grid-template-rows:var(--head) minmax(0,1fr) auto}
+.lensBar,.lensLegend{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 16px}
+.lensBar{border-bottom:1px solid var(--line)}
+.lensBar strong{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lensBar button,.lensTarget{flex:none;white-space:nowrap}
+.lensTarget{margin-right:auto;color:var(--soft)}
+.lensLegend{min-height:48px;padding:6px 12px;justify-content:center;border-top:1px solid var(--line);color:var(--soft);flex-wrap:wrap}
+.lensLegend button{font-weight:600;font-size:14px;padding:5px 10px;gap:6px}
+.lensLegend button[aria-pressed=true]{background:var(--mint);color:var(--teal)}
+.lensLegend button:first-child::before,.lensLegend button:nth-child(3)::before{content:"";width:15px;border-top:2px dashed #be5123}
+.lensLegend button:nth-child(3)::before{border-top:2px solid #1954ed}
+.legendNote{font-size:13px;white-space:nowrap}
+#liveDialog :is(.lvHead,.lvMenu,.lvRow,.lvPick,.lvDiff label) {display:flex;align-items:center;gap:12px}
+#liveDialog .lvHead {padding:10px 18px;border-bottom:1px solid var(--line);background:white}
+#lvVersion {font-size:var(--tip);color:var(--soft)}
+#lvClose {margin-left:auto;font:normal 27px/1 Arial;width:36px;height:36px;border-radius:50%}
+#liveDialog .lvBody {overflow:auto;min-height:0;padding:14px 18px 16px;overscroll-behavior:contain;scroll-padding:16px}
+#liveDialog .lvMenu {border-bottom:1px solid var(--line);margin:0 0 16px;gap:16px}
+#liveDialog .lvMenu button {padding:3px 0 10px;color:var(--soft);border-radius:0;border-bottom:3px solid transparent}
+#liveDialog .lvMenu button[aria-pressed=true] {color:var(--teal);font-weight:700;border-color:var(--teal)}
+#liveDialog .lvMenu a {margin-left:auto;margin-bottom:8px;text-decoration:none;font-size:var(--tip)}
+#liveDialog a {color:var(--teal);font-weight:600}
+#liveDialog a:hover {text-decoration:underline}
+#lvModes,#liveDialog .lvPair {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#lvModes button,#liveDialog .lvOutline {border:1px solid #cad3e1;background:white;font-weight:600;font-size:var(--tip);min-height:40px;padding:7px 4px}
+#lvModes button[aria-pressed=true],#liveDialog .lvOutline:hover {background:var(--mint);border-color:var(--teal);color:var(--teal)}
+#liveDialog p {margin:10px 0 14px}
+#liveDialog .lvNote {font-size:var(--tip);color:var(--soft)}
+#lvSelection,#liveDialog .lvMeta {background:#f3f6fb;border-radius:7px;padding:12px 14px;margin-bottom:14px}
+#lvSelection {max-height:24vh;overflow:auto}
+#liveDialog .lvPick {align-items:flex-start;cursor:pointer;white-space:pre-wrap}
+#liveDialog .lvPick+.lvPick {border-top:1px solid #d3e0e3;margin-top:10px;padding-top:10px}
+#liveDialog input[type=checkbox] {width:18px;height:18px;flex:none;accent-color:var(--teal);margin:3px 0 0}
+#liveDialog small {display:block;color:var(--soft);white-space:pre-wrap;line-height:1.5;font-size:var(--identifier)}
+#liveDialog .lvField {display:block;font-weight:600;font-size:var(--tip);min-width:0;margin-bottom:12px}
+#liveDialog select,#liveDialog textarea {display:block;background:white;padding:8px 10px;border-radius:5px;border:1px solid #bdc9dc;
+  width:100%;font-weight:400;min-width:0;max-width:100%;margin:5px 0 0;font-size:var(--reading)}
+#liveDialog textarea {min-height:64px}
+#lvFields {display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#liveDialog #lvSampling[hidden],#liveDialog #lvTemperatureLabel[hidden]{display:none}
+#lvSampling{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+#lvSampling #lvCapability{grid-column:1/-1;margin:0 0 12px}
+#lvTemperature{box-sizing:border-box;display:block;width:100%;min-width:0;padding:8px;border:1px solid #afbdcf;border-radius:6px;font:inherit}
+#liveDialog .lvRow {justify-content:space-between;flex-wrap:wrap}
+#liveDialog #lvError,#liveDialog .lvWarn {padding:9px 12px;background:#fff6e5;border-radius:6px;color:#7c4509}
+#liveDialog #lvError {background:#fff1eb;color:#7e2f13}
+#lvManual {color:var(--soft);font-size:var(--tip)}
+#liveDialog #lvInfo:not(:empty) {padding:10px 24px;background:#eef6f7;color:var(--soft);font-size:var(--tip)}
+#lvDetails h3 {font-size:var(--reading);margin:9px 0 3px;white-space:pre-wrap}
+#liveDialog .lvStatus {background:var(--mint);font-size:var(--tip);border-radius:5px;padding:3px 8px;color:var(--teal)}
+#liveDialog .lvStatus[data-status=running],#liveDialog .lvStatus[data-status=queued] {background:#e9f3ff;color:#194d78}
+#liveDialog .lvStatus[data-status=failed],#liveDialog .lvStatus[data-status=needs_input] {background:#fff1e4;color:#8a4316}
+#liveDialog .lvOutput,#liveDialog .lvSummary {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#lvDetails .lvRow {gap:6px}
+#liveDialog .lvSummary {margin-right:auto}
+#liveDialog .lvMeta {padding:6px 10px;margin-bottom:8px}
+#liveDialog .lvMeta summary {cursor:pointer;color:var(--soft);font-size:var(--tip)}
+#liveDialog .lvMeta small {margin:6px 0}
+#liveDialog .lvOutput {margin-bottom:8px;font-size:var(--tip)}
+#lvDetails .lvOutline {font-size:var(--tip);min-height:34px;padding:4px 8px}
+#lvDetails p {margin:7px 0 10px}
+#liveDialog .lvPair {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px;font-size:var(--tip)}
+#liveDialog .lvPair span:first-child {color:#a9471d}
+#liveDialog .lvPair span:last-child {color:#1954ed}
+#liveDialog .lvPair canvas {cursor:pointer;display:block;width:100%;background:white;border:1px solid var(--line);border-radius:5px}
+
+#liveDialog .lvDiff label {cursor:pointer;flex-wrap:wrap;gap:8px}
+#liveDialog .lvDiff label strong {font:600 16px/1.5 Consolas,monospace}
+#liveDialog .lvDiff:not(:has(:checked)) .lvPair {opacity:.6}
+#liveDialog .lvActions {position:sticky;bottom:-16px;background:white;padding:10px 0 14px;border-top:1px solid var(--line)}
+#liveDialog .lvActions p {margin-top:0}
+#lvTitle{font-size:18px}
+#lvVersion{font-size:13px}
+#liveDialog .lvLocate{display:block;color:var(--teal);font-size:var(--identifier);text-align:left;padding:3px 0}
+#liveDialog .lvDiff{position:relative;padding:12px 10px;border:1px solid var(--line);border-radius:7px;margin-bottom:10px;scroll-margin-block:58px 105px}
+#liveDialog .lvDiff.isCurrent{border-color:#75a3ff;background:#f6f9ff}
+#liveDialog .lvDiff>.lvLocate{position:absolute;right:11px;top:10px}
+#liveDialog .lvDiff label{padding-right:42px}
+#liveDialog .lvDiff label small{font-size:13px}
+#liveDialog .lvDiffHeader{position:sticky;top:-14px;z-index:1;background:white;padding:7px 0;border-block:1px solid var(--line);margin:8px 0;font-size:var(--tip)}
+#liveDialog .lvDiffHeader button{color:var(--teal);padding:5px}
+.lvPager{display:flex;align-items:center;gap:6px}
+.lvIndex{color:var(--ink);font-weight:600}
+#liveDialog .lvActions,#liveDialog .lvSubmit{z-index:2;padding:8px 0;background:white}
+#liveDialog .lvSubmit{border-top:1px solid var(--line);position:sticky;bottom:-16px}
+#liveDialog .lvActions p{font-size:var(--identifier);margin-bottom:6px}
+#liveDialog .lvActions button,#liveDialog .lvSubmit button{font-size:var(--tip);min-height:38px}
+#liveDialog .lvBody{scrollbar-width:thin}
+#liveDialog .lvMenu a{display:none}
+@media(max-width:970px){
+  #work:has(#liveDialog[open]) {grid-template-columns:minmax(0,1fr) clamp(348px,44vw,416px)}
+  .lensBar{padding:0 6px;gap:2px}
+  .lensBar strong{font-size:14px}
+  .lensLegend{gap:4px}
+  #liveDesign,#liveJobs{font-size:14px;padding:5px}
+  #liveDialog .lvBody{padding-inline:12px}
+  #liveDialog .lvDiffHeader{font-size:14px}
+  #liveDialog .lvHead{gap:6px;padding:8px 12px}
+}
+@media(max-width:900px){
+  .mast:has(#liveJobs) {gap:12px}
+  .mast:has(#liveJobs) button::before {display:none}
+  #liveDesign,#liveJobs,.mast:has(#liveJobs) button {font-size:14px}
+}
+@media(max-width:740px) {
+  .mast:has(#liveJobs) {gap:9px}
+  .mast:has(#liveJobs) h1 {display:none}
+  #liveDesign {display:none}
+  #liveDialog .lvMenu a{display:block}
+  #liveJobs {margin-left:auto}
+  .mast:has(#liveJobs) #export {font-size:0;gap:0;margin-left:auto}
+  .mast:has(#liveJobs) #export i {font-size:18px}
+  #liveDialog .lvHead {padding:10px 12px;gap:8px}
+  #liveDialog h2 {font-size:18px}
+  #liveDialog .lvBody {padding:14px 13px}
+  #liveDialog .lvActions {bottom:-14px}
+  #liveDialog .lvMenu {gap:10px}
+  #lvModes {gap:5px}
+  #lvModes button {padding:6px 3px;font-size:14px}
+  #lvFields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lvSymbolLabel {grid-column:1/-1}
+}
+@media(max-width:490px),(max-height:520px) {
+  .lvPager{gap:3px}
+}
+@media(max-width:370px) {
+  .mast:has(#liveJobs) .logo {font-size:14px}
+  .mast:has(#liveJobs) .logo i {display:none}
+  #lvVersion {display:none}
+  #liveDialog .lvMenu {gap:6px}
+  #liveDialog .lvMenu a {font-size:13px}
+}
+
+@media(max-width:740px){
+  body:has(#liveDialog[open]){height:100dvh;overflow:hidden}
+  #work:has(#liveDialog[open]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(135px,36dvh,310px) minmax(0,1fr)}
+  #work:has(#liveDialog[open]) #viewer{grid-template-rows:40px minmax(0,1fr) 0}
+  #work:has(#liveDialog[open]) #viewer .status{display:none}
+  .lens{grid-template-rows:38px minmax(0,1fr) auto}
+  .lensLegend{min-height:34px;padding:3px;gap:2px;font-size:13px}
+  .lensLegend button{padding:3px 8px;font-size:13px}
+  .lensBar button{padding:6px}
+  .lensTarget{font-size:13px}
+  .legendNote{display:none}
+  #liveDialog{border-top:1px solid var(--line);border-left:0}
+  #liveDialog .lvHead{padding:4px 12px}
+  #liveDialog .lvMenu{margin-bottom:9px}
+  #liveDialog .lvSubmit{bottom:-14px}
+  #liveDialog .lvDiffHeader{gap:1px}
+  #liveDialog .lvDiffHeader button{padding:4px}
+  #liveJobs i{display:none}
+}
+@media(max-width:370px){
+  #liveJobs{font-size:13px;padding:3px}
+  #liveDialog .lvActions button{font-size:13px;padding:5px}
+  .mast:has(#liveJobs){gap:4px}
+  .mast:has(#liveJobs) .logo{font-size:16px}
+  .mast:has(#liveJobs) #giveAI{padding:5px 7px}
+  #liveDialog .lvDiffHeader{font-size:13px}
+}
+@media(max-height:540px){#liveDialog .lvActions,#liveDialog .lvSubmit,#liveDialog .lvDiffHeader{position:static}}
+
+#liveDialog .lvPick label{cursor:pointer}
+#liveDialog .lvSubmit{position:static}
+#liveDialog .lvDiffHeader{gap:2px}
+#lvTogether[aria-pressed=true]{background:var(--mint)}
+#liveDialog .lvDiffHeader button{font-size:14px;white-space:nowrap}
+#liveDialog .lvDiffHeader button:disabled{color:var(--soft);opacity:.7}
+#liveDialog .lvDiffHeader .lvPager{gap:3px}
+.lensBar select{min-width:0;max-width:48%;padding:6px 8px;font-size:15px;border-radius:5px;color:var(--ink);border:1px solid var(--line);background:white}
+@media(max-width:740px){
+ .lensBar select{max-width:40%;font-size:13px;padding:4px}
+ #liveDialog.lvHasChanges .lvActions p{font-size:12px}
+ #liveDialog.lvHasChanges .lvActions{padding:5px 0}
+}
+@media(max-width:380px){
+ #liveDialog .lvDiffHeader button{font-size:13px;padding:4px 2px}
+ .lensBar select{max-width:36%}
+}
+.lensBar select,#lvList{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:740px){
+ #liveDesign{display:inline-flex;padding:4px;margin-left:auto;font-size:0}
+ #liveDesign i{font-size:17px}
+ .mast:has(#liveJobs) #export{margin-left:0}
+ #liveJobs{margin-left:0}
+}
+@media(max-width:370px){
+ #liveDesign{display:none}
+ .mast:has(#liveJobs) #export{margin-left:auto}
+}

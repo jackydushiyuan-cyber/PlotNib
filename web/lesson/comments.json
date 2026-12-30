@@ -1,0 +1,45 @@
+{
+  "format": "plotnib/set-comments/1",
+  "project": "fd1cfc008b193e7426fbe53c3ed08cb0a7e4367ab2e1b1537036c3cca936f955",
+  "code": "p0001",
+  "snapshot": "944cea137236ac96dbe32614fd566753f853c2a6c640702e815d833866806964",
+  "comments": [
+    {
+      "number": 1,
+      "text": "请将平面与剖面的 ADMIN 同步改为 LOBBY。保留位置、字高和对齐方式。",
+      "targets": [
+        {
+          "sheet": "plan.dwg",
+          "version": 1,
+          "base": "e3f784c647ab8ef0774797b48e52fafd80fbb4bc398520f40d80a47d435c882b",
+          "handles": [
+            "D7"
+          ]
+        },
+        {
+          "sheet": "section.dwg",
+          "version": 1,
+          "base": "593bae2e4a552a2a390ed31a2df5549a2e280dec3aef68e41149e2b8aad7d27e",
+          "handles": [
+            "B4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "text": "接待桌和椅子一起向右移动 100 毫米，保持原间距，不复制。",
+      "targets": [
+        {
+          "sheet": "plan.dwg",
+          "version": 1,
+          "base": "e3f784c647ab8ef0774797b48e52fafd80fbb4bc398520f40d80a47d435c882b",
+          "handles": [
+            "203",
+            "204"
+          ]
+        }
+      ]
+    }
+  ]
+}

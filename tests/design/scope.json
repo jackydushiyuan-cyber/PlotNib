@@ -1,0 +1,107 @@
+{
+  "Format": "plotnib/design-scope/1",
+  "Spec": {
+    "Project": "pSynthetic",
+    "Revision": "rDemo1",
+    "Variant": "blank",
+    "Release": "",
+    "ProjectSha256": "50e6e3a2ac7135009da197a41d2c0df2b274452c85861ebe25e319f589f45a75"
+  },
+  "Cad": {
+    "Code": "p0002",
+    "Mode": "links",
+    "ProjectId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "LinkHead": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ReportSha256": "1afa09e9973378b7e6327126d6a634fa13ca768b87cb547e4fc9841d264a985a",
+    "Sheets": {
+      "S1": "1111111111111111111111111111111111111111111111111111111111111111",
+      "S2": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  },
+  "Windows": [
+    {
+      "Row": 1,
+      "Link": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "SourceHeadId": null,
+      "Plan": {
+        "Sheet": "S1",
+        "Handle": "A1"
+      },
+      "Front": {
+        "Sheet": "S2",
+        "Handle": "A1"
+      },
+      "Confirmed": true,
+      "Rules": [
+        {
+          "Source": "candidate",
+          "Entry": "test_candidate"
+        },
+        {
+          "Source": "course",
+          "Entry": "test_course"
+        },
+        {
+          "Source": "engineering",
+          "Entry": "test_engineering"
+        }
+      ]
+    },
+    {
+      "Row": 2,
+      "Link": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "SourceHeadId": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "Plan": {
+        "Sheet": "S1",
+        "Handle": "A2"
+      },
+      "Front": {
+        "Sheet": "S2",
+        "Handle": "B2"
+      },
+      "Confirmed": true,
+      "Rules": [
+        {
+          "Source": "candidate",
+          "Entry": "test_candidate"
+        },
+        {
+          "Source": "course",
+          "Entry": "test_course"
+        },
+        {
+          "Source": "engineering",
+          "Entry": "test_engineering"
+        }
+      ]
+    },
+    {
+      "Row": 3,
+      "Link": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "SourceHeadId": null,
+      "Plan": {
+        "Sheet": "S1",
+        "Handle": "A3"
+      },
+      "Front": {
+        "Sheet": "S2",
+        "Handle": "B3"
+      },
+      "Confirmed": true,
+      "Rules": [
+        {
+          "Source": "candidate",
+          "Entry": "test_candidate"
+        },
+        {
+          "Source": "course",
+          "Entry": "test_course"
+        },
+        {
+          "Source": "engineering",
+          "Entry": "test_engineering"
+        }
+      ]
+    }
+  ]
+}

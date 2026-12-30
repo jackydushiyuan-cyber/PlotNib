@@ -1,0 +1,89 @@
+{
+  "example_2013.dwg": {
+    "url": "https://raw.githubusercontent.com/LibreDWG/libredwg/7618c5fc0a16e0f8776c4caba062091c60e62f5a/test/test-data/example_2013.dwg",
+    "license": "GPL-3.0-or-later",
+    "bytes": 146906, "header": "AC1027",
+    "sha256": "ce80953e4881899cde8c42b97919feb2697259554ca54dc4005b19068a12c18f",
+    "expect": {"code": "POLYLINE_LIMIT", "stage": "project", "contains": ["#75B", "LWPOLYLINE", "3635", "200000", "DWGCONTEXT"]}
+  },
+  "example_2018.dwg": {
+    "url": "https://raw.githubusercontent.com/LibreDWG/libredwg/dfa38fffa7df29332bfc89aebdcd938a6fbf1e3d/test/test-data/example_2018.dwg",
+    "license": "GPL-3.0-or-later",
+    "bytes": 149218, "header": "AC1032",
+    "sha256": "7bc7721224003062b237845842b7a976e46771c37eba6833b9ed3712e7a5a65a",
+    "expect": {"code": "POLYLINE_LIMIT", "stage": "project", "contains": ["#75B", "LWPOLYLINE", "3635", "200000", "DWGCONTEXT"]}
+  },
+  "sample_AC1018.dwg": {
+    "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/697f6e680abcf80c9457a486b71e74e3f7652f84/samples/sample_AC1018.dwg",
+    "license": "MIT",
+    "bytes": 1097214, "header": "AC1018",
+    "sha256": "7d26f908516ec5fb89cc8054af33aff233b68a7b63208bbc5b7f9f4d9bff9866",
+    "expect": {"rows": 162, "boundedRows": 125, "empty": 37, "partial": 47, "unknown": 0, "incomplete": 47, "native": false, "issue": true}
+  },
+  "sample_AC1027.dwg": {
+    "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/697f6e680abcf80c9457a486b71e74e3f7652f84/samples/sample_AC1027.dwg",
+    "license": "MIT",
+    "bytes": 1091959, "header": "AC1027",
+    "sha256": "4c63508dd794d5cdfb56c60aded47928999b02619ea8c2ef435a4b74e60d24d6",
+    "expect": {"rows": 162, "boundedRows": 125, "empty": 37, "partial": 47, "unknown": 0, "incomplete": 47, "native": false, "issue": true}
+  },
+  "sample_AC1032.dwg": {
+    "url": "https://raw.githubusercontent.com/DomCR/ACadSharp/697f6e680abcf80c9457a486b71e74e3f7652f84/samples/sample_AC1032.dwg",
+    "license": "MIT",
+    "bytes": 1081979, "header": "AC1032",
+    "sha256": "0e8faaca949c9429c92240082d9ea4d3524aca5baf7c7815ec439245c321b528",
+    "expect": {"rows": 162, "boundedRows": 125, "empty": 37, "partial": 47, "unknown": 0, "incomplete": 47, "native": false, "issue": true}
+  },
+  "Landscaping_REV1.dwg": {
+    "url": "https://raw.githubusercontent.com/tertiarycourses/TGS-2021005538-Technical-Drawing-with-AutoCAD/0a8b309f0c41d4cd34a4630c181a3ab6d393e4fe/labs/lab-12-external-references-and-pdf-import/Landscaping_REV1.dwg",
+    "license": "unconfirmed",
+    "bytes": 35568, "header": "AC1027",
+    "sha256": "5183aaa03b7db73bbb0a1d55c6a5fa3b9591770624e99d85afc293b8eeb932f3",
+    "expect": {"rows": 3, "boundedRows": 3, "empty": 0, "partial": 0, "unknown": 0, "incomplete": 0, "native": false, "issue": false}
+  },
+  "new-office-layout-with-xref.dwg": {
+    "url": "https://raw.githubusercontent.com/tertiarycourses/TGS-2021005538-Technical-Drawing-with-AutoCAD/0a8b309f0c41d4cd34a4630c181a3ab6d393e4fe/labs/lab-12-external-references-and-pdf-import/new-office-layout-with-xref.dwg",
+    "license": "unconfirmed",
+    "bytes": 3399507, "header": "AC1032",
+    "sha256": "888bddafa982205d09f631a7269ebf071a4e8b185f063fd67822a80c3f2e166d",
+    "expect": {"rows": 83, "boundedRows": 82, "empty": 1, "partial": 22, "unknown": 0, "incomplete": 22, "native": false, "issue": true}
+  },
+  "title-block.dwg": {
+    "url": "https://raw.githubusercontent.com/tertiarycourses/TGS-2021005538-Technical-Drawing-with-AutoCAD/0a8b309f0c41d4cd34a4630c181a3ab6d393e4fe/labs/lab-12-external-references-and-pdf-import/title-block.dwg",
+    "license": "unconfirmed",
+    "bytes": 35476, "header": "AC1032",
+    "sha256": "63918b393e8a4bd31976972a34f4581f0a890257e7474a5b44f8602734b500db",
+    "expect": {"rows": 77, "boundedRows": 77, "empty": 0, "partial": 0, "unknown": 0, "incomplete": 0, "native": false, "issue": false}
+  },
+  "TZ.dwg": {
+    "url": "https://github.com/user-attachments/files/31217913/TArch.zip",
+    "archiveSha256": "6cf446e8a5bd696eec8acb44cf551b46308e8c09f30becece4e0f51e10b5e751",
+    "cache": "tarch0.bin", "license": "unconfirmed",
+    "bytes": 111168, "header": "AC1021",
+    "sha256": "2e8137ff319e72ca14b7399668163eefb505f42d5afd347a12ce5e8ddd724297",
+    "expect": {"rows": 106, "boundedRows": 106, "empty": 0, "partial": 0, "unknown": 44, "incomplete": 44, "native": true, "issue": true}
+  },
+  "TZ_t3.dwg": {
+    "url": "https://github.com/user-attachments/files/31217913/TArch.zip",
+    "archiveSha256": "6cf446e8a5bd696eec8acb44cf551b46308e8c09f30becece4e0f51e10b5e751",
+    "cache": "tarch1.bin", "license": "unconfirmed",
+    "bytes": 65632, "header": "AC1021",
+    "sha256": "18d71d4f8572918b90cb680d6b1c4a102f9ec6a6d465e2e171a3cdd238814ea2",
+    "expect": {"rows": 457, "boundedRows": 457, "empty": 0, "partial": 12, "unknown": 0, "incomplete": 12, "native": false, "issue": false}
+  },
+  "street.dwg": {
+    "url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/public-streets/alternative_exports/public_streetsdwg",
+    "cache": "street0.bin", "license": "Open Government Licence - Vancouver",
+    "bytes": 1981440, "header": "AC1021",
+    "sha256": "6ae05b849a7ae1b9f80e3d846f858754d0fb6983bec08fad99a43fbf77a5ba7e",
+    "expect": {"rows": 17041, "boundedRows": 17041, "empty": 0, "partial": 0, "unknown": 0, "incomplete": 0, "native": false, "issue": true}
+  },
+  "property_information_parcel_polygons.dwg": {
+    "url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-parcel-polygons/alternative_exports/property_information_parcel_polygons_dwgzip",
+    "archiveSha256": "2696fec5c5731dd71cc5bdaa43840e3410c64816176356ca5e5cac89a1c56563",
+    "cache": "parcels0.bin", "license": "Open Government Licence - Vancouver",
+    "bytes": 17587714, "header": "AC1027",
+    "sha256": "e8d20700daf313fd84582b59250ff9eace7a3b7d85c50d3b4a23239812d305d4",
+    "expect": {"code": "MODEL_LIMIT", "stage": "preflight", "contains": ["100054", "10 万", "WBLOCK"]}
+  }
+}

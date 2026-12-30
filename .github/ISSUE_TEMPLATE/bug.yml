@@ -1,0 +1,28 @@
+name: 使用问题
+description: 安装、会审、改图或回退时遇到了问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        内容将公开。请勿上传工程、日志原件、账号或带地址栏的截图。安全问题请按仓库 SECURITY.md 私下报告。
+  - type: input
+    id: environment
+    attributes:
+      label: 版本和环境
+      placeholder: PlotNib 版本、Windows 版本、浏览器或 AutoCAD 版本、是否加载天正
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎样复现
+      description: 请使用内置示例或自制的最小样图，逐步写下点击的按钮或 CAD 命令。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望和实际结果有何不同
+      description: 如果涉及副本，请分别说明主稿和副本的状态。报错信息请先脱敏。
+    validations:
+      required: true

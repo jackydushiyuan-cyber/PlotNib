@@ -1,0 +1,50 @@
+.generalStart,.sampler,.ideaCards{display:grid;gap:14px;min-width:0;align-items:end}
+.generalStart{grid-template-columns:minmax(0,1fr) auto;column-gap:28px;margin:4px 0 16px}
+.sampler{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 15px;margin:15px 0}
+.sampler.direct{grid-template-columns:1fr 1fr minmax(125px,.57fr)}
+.sampler small{grid-column:1/-1}
+.sampler label,.generalStart>label{display:grid;gap:4px;min-width:0;color:var(--ink);font-weight:600;font-size:14px}
+.sampler :is(input,select),.generalStart input{font-weight:400;font-size:15px;width:100%;height:40px}
+.generalStart .line{padding-bottom:1px}
+.generalStart button,.ideaResults button{font-size:14px}
+.ideas{margin-bottom:14px}
+.ideaForm{margin:0 0 12px}
+.ideaForm summary,.generation summary{font-size:15px;font-weight:600;color:var(--accent)}
+.ideaForm[open]>summary{margin-bottom:16px}
+.ideaFields{margin:9px 0}
+.ideaFields label{cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px;border:1px solid var(--rule);border-radius:6px;padding:6px 10px 6px 7px}
+.ideaFields label:has(:checked){background:var(--pale);border-color:#89aaf8;color:#163f9e}
+.ideaResults{scroll-margin-top:calc(var(--bar) + 18px);margin:12px 0 16px}
+.ideaCards{grid-template-columns:repeat(auto-fit,minmax(min(236px,100%),1fr));margin:14px 0;align-items:stretch}
+.ideaItem{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--rule);border-radius:9px;gap:10px;padding:17px}
+.ideaItem small{margin-bottom:6px}
+.ideaItem button{margin-top:auto}
+.ideaItem button[aria-pressed=true]{background:var(--accent);color:white;border-color:transparent}
+.ideaItem:has([aria-pressed=true]){box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent)}
+.ideaDelta{font-weight:500;font-size:14px;color:#143a85;background:var(--pale);padding:6px 10px;border-radius:5px}
+.generation p,.reviewData{white-space:pre-wrap}
+.pickedIdea small{display:block;margin-top:6px}
+.privacyPreview[open]{flex:1 0 100%;min-width:0}
+.reviewData{padding:12px 15px;margin:7px 0 0;background:var(--muted);border-radius:6px;max-height:260px;overflow:auto;color:var(--ink);font-size:14px}
+.privacyPreview summary{font-size:14px;font-weight:400}
+.aiDownload{margin:8px 0 15px}
+#connectForm{display:grid;gap:13px;min-width:0}
+#connectForm label:not(.switch){display:grid;gap:5px;font-weight:600}
+#connectForm input,#connectForm select{font-weight:400;width:100%;min-width:0}
+#connectForm .switch{display:flex;align-items:center;gap:7px;font-size:14px}
+#connectForm .switch input{width:18px;flex:none}
+#connectForm small{font-size:13px}
+#connectForm #providerHint{margin-top:-9px}
+#connectForm #connectError{margin:0}
+.top #modelConnect{color:#164abc;background:#edf3ff}
+@media(max-width:400px){.top strong{font-size:14px}.top button{padding:6px}.top{gap:5px}}
+@media(max-width:940px){
+ .sampler.direct{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sampler.direct label:first-child{grid-column:1/-1}
+}
+@media(max-width:660px){
+ .generalStart,.sampler,.sampler.direct{grid-template-columns:minmax(0,1fr)}
+ .generalStart{row-gap:8px}
+ .generalStart .line{justify-content:space-between}
+ #makeIdeas{width:100%}
+}

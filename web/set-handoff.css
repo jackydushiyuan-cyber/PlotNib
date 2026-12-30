@@ -1,0 +1,61 @@
+#handoff{width:624px;max-width:calc(100vw - 24px);max-height:min(94vh,94dvh);padding:19px 25px 20px;overflow:auto;overscroll-behavior:contain;font-size:var(--reading)}
+.largeText #handoff{width:690px}
+#handoff p{margin:8px 0 15px;white-space:normal;line-height:1.6}
+.giveHeading,.giveTabs,.giveButtons{display:flex;align-items:center;gap:10px}
+.giveHeading{justify-content:space-between;position:sticky;top:0;z-index:1;background:white;box-shadow:0 -22px white}
+#handoff{scroll-padding:46px 0 12px}
+.giveHeading button{color:var(--soft)}
+#handoff #giveCount{margin:0 0 10px;color:var(--soft);font-size:var(--tip)}
+.giveTabs{gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.giveTabs button{border-bottom:3px solid transparent;border-radius:4px 4px 0 0;flex:1;font-weight:600;padding:8px 4px;color:var(--soft)}
+.giveTabs [aria-pressed=true]{color:var(--teal);border-color:var(--teal);background:var(--mint)}
+#handoff fieldset{border:0;padding:0;margin:0;display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+#handoff legend{font-weight:600;padding:0 0 8px}
+#handoff label{display:inline-flex;align-items:center;gap:7px}
+#handoff input[type=radio]{margin:0;width:17px;height:17px;accent-color:var(--teal)}
+#handoff .giveNote,#handoff #giveIdHelp,.giveSave{color:var(--soft);font-size:var(--tip)}
+#giveSummary{max-height:clamp(153px,24vh,228px);overflow:auto;scrollbar-width:thin;background:#f2f8f7;border-radius:6px;overflow-wrap:anywhere}
+#giveSummary{margin-top:8px}
+#giveSummary:empty{display:none}
+.giveItem{display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 9px;padding:8px 11px;font-size:var(--reading);line-height:1.55}
+.giveItem+.giveItem{border-top:1px solid #d4e7e3}
+.giveItem .pin{width:22px;height:22px;font-size:13px;line-height:22px}
+.giveItem small{grid-column:2;font:var(--identifier)/1.5 Consolas,'Microsoft Yahei UI',monospace;color:#31545c}
+#giveSummary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#handoff #givePrivacy{font-size:var(--tip)}
+#giveRetry{font-size:var(--reading);color:var(--teal);border:1px solid #9dccc4;margin-top:8px;padding:7px 12px}
+#handoff details{border-top:1px solid var(--line);padding:9px 0}
+#handoff summary{cursor:pointer;padding:1px 0;font-size:var(--reading);overflow-wrap:anywhere}
+#giveLabel{font-size:var(--tip);color:var(--teal);padding-left:6px}
+#giveId{display:block;margin:6px 0;width:100%;border:1px solid #8daab1;padding:6px 10px;border-radius:5px}
+#giveId[aria-invalid=true]{border-color:#a44029}
+#handoff input:focus-visible,#handoff summary:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+#giveSource label{font-size:var(--tip);margin-top:8px}
+#giveJson,#givePaste,#giveManual{font:var(--tip)/1.6 Consolas,'Microsoft Yahei UI',monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;max-width:100%}
+#giveJson{max-height:min(220px,30vh);overflow:auto;background:#f2f6f7;padding:12px;margin:12px 0 0;user-select:text}
+#givePaste{height:clamp(100px,18vh,175px);min-height:96px;font-size:var(--reading)}
+.giveButtons{flex-wrap:wrap;gap:9px}
+.giveButtons button{border:1px solid var(--line);font-size:16px;min-height:44px;padding:8px 12px;flex:1;white-space:nowrap}
+.giveButtons .primary{border-color:transparent}
+.giveSave{margin-top:7px}
+.giveSave button{padding:4px;color:var(--teal);font-weight:600}
+#giveFeedback{margin-top:12px;padding:10px 12px;border-radius:6px;background:#edf8f5;color:#045b52}
+#giveFeedback.bad{background:#fcf0e9;color:#8e301b}
+#handoff #giveStatus{margin:0;font-size:var(--reading);white-space:pre-line;line-height:1.6}
+.rangeRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;margin-top:4px}
+.rangeRow strong{font-family:Consolas,"Microsoft YaHei UI",monospace;overflow-wrap:anywhere}
+.rangeRow:last-child{color:#06574d}
+#giveFeedback #giveRetry{width:100%;background:white;border-color:#b76f58;color:#83301c;font-weight:600}
+#giveSummary:has(.giveItem:nth-child(2):last-child){max-height:min(50dvh,460px)}
+@media(max-width:480px){#handoff{padding:14px 16px}#handoff h2{font-size:19px}.giveButtons button{font-size:15px;min-height:42px;padding:8px}.giveButtons{gap:6px}#handoff fieldset{gap:10px 18px}
+ #giveSummary{max-height:clamp(244px,32vh,315px)}
+}
+.largeText #handoff .giveButtons button{font-size:var(--tip)}
+.largeText #giveSummary{max-height:clamp(228px,40vh,390px)}
+@media(max-width:355px){.giveButtons button{flex-basis:100%}}
+@media(max-height:800px){
+ #handoff{padding:14px 18px}
+ #handoff p{margin:5px 0 9px;line-height:1.55}
+ #handoff details{padding:6px 0}
+ #handoff #giveCount,.giveTabs{margin-bottom:7px}
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="set-sha256" content="">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>整套会审 · PlotNib</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="mast">
+  <div class="logo"><svg viewBox="0 0 32 40" aria-hidden="true"><path fill="#1954ed" stroke="none" d="M16 0 31 20 17 40V23a3.4 3.4 0 1 0-2 0v17L1 20Z"/></svg><b>PlotNib</b></div>
+  <h1>整套会审</h1>
+  <span class="offline"><i data-icon="CloudOff"></i>本机离线</span>
+  <button id="export" disabled aria-label="导出意见" title="导出意见"><i data-icon="Download"></i>导出意见</button>
+  <button id="giveAI" type="button" disabled><i data-icon="Sparkles"></i>交给助手</button>
+</header>
+<div id="loading" role="status">正在核对整套快照…</div>
+<noscript>请启用本机浏览器脚本或回到 CAD 查看。</noscript>
+<main id="work" hidden>
+  <nav aria-label="图纸清单">
+    <div class="paneTitle"><h2>图纸清单</h2><span id="sheetCount"></span></div>
+    <div id="files"></div>
+    <footer class="leftFoot"><i data-icon="Lock"></i><span>只读快照</span><span id="code"></span></footer>
+  </nav>
+  <section id="viewer" aria-label="图纸对照">
+    <div id="bar">
+      <h2 id="title"></h2><span class="ver" id="ver"></span>
+      <div class="actions">
+        <button id="compare" title="两张图独立缩放，可同时点选" aria-pressed="false"><i data-icon="Split"></i><span>双图对照</span></button>
+        <span class="sep"></span>
+        <div class="zoomGroup"><button id="minus" class="square" aria-label="缩小" title="缩小"><i data-icon="Minus"></i></button>
+        <output id="zoom">100%</output>
+        <button id="plus" class="square" aria-label="放大" title="放大"><i data-icon="Plus"></i></button>
+        </div><button id="fit" class="square" aria-label="显示全图" title="显示全图 (F)"><i data-icon="Scan"></i></button>
+      </div>
+    </div>
+    <div id="surfaces"></div>
+    <footer class="status">
+      <span class="compactRead">离线只读</span>
+      <i data-icon="Crosshair"></i><output id="xy">X —　Y —</output>
+      <button id="box" aria-pressed="false" title="从左向右框选内部对象，从右向左选中与范围相交的包围框"><i data-icon="SquareDashedMousePointer"></i>框选</button>
+      <span id="unit"></span>
+      <button id="jumpEdit" aria-controls="editGroups">看建议 ↓</button>
+      <span id="previewNote"></span>
+    </footer>
+  </section>
+  <aside aria-label="会审面板">
+    <div class="tabs">
+      <button aria-pressed="true" id="notesTab" aria-controls="notesPane">会审意见</button>
+      <button aria-pressed="false" id="checksTab" aria-controls="checksPane">几何核对</button>
+      <button aria-pressed="false" id="editsTab" aria-controls="editsPane">试改</button>
+      <button id="typeSize" title="放大意见、提示和弹窗文字，图纸字号不变" aria-pressed="false">大字</button>
+    </div>
+    <section id="notesPane">
+      <div id="noteScroll">
+        <div id="draft"></div>
+        <div id="noteFilter" hidden>
+          <input id="noteQuery" type="search" placeholder="搜索意见、图号或图元" aria-label="搜索意见、图号或图元">
+          <button id="onlySheet" aria-pressed="false">仅本图</button>
+          <span id="filterInfo" role="status"></span><button id="filterClear">清除</button>
+        </div>
+        <div id="saved"></div>
+      </div>
+      <footer class="tools">
+        <button id="import" title="载入意见，或导入助手对当前意见的回复或试改 JSON"><i data-icon="FileUp"></i>导入意见或回复</button>
+        <input type="file" id="input" accept=".json,application/json" hidden>
+        <button id="copy" title="只复制意见和图元位置。要附上选区简图，请用“交给助手”"><i data-icon="Clipboard"></i>复制意见</button>
+      </footer>
+    </section>
+    <section id="checksPane" hidden></section>
+    <section id="editsPane" hidden>
+      <div id="editHead">
+        <div class="editHeading"><h2>副本试改</h2>
+          <button id="loadEdits"><i data-icon="FileUp"></i><span>导入原意见</span></button>
+        </div>
+        <p id="editIntro"></p>
+        <button id="startEdits" hidden>请助手给出改图方案</button>
+      </div>
+      <div id="editGroups"></div>
+      <footer id="editFoot" hidden>
+        <div class="selectionProgress"><p id="editCount" role="status"></p><button id="nextEdit" hidden>看下一组</button></div>
+        <div id="combined" hidden>
+          <select id="editSheet" aria-label="选择预览图纸，不影响下载范围" title="切换预览图纸，不影响下载范围"></select>
+          <button id="previewSet">预览此图改动</button>
+        </div>
+        <button id="exportEdits" class="primary" disabled aria-describedby="exportHint"><i data-icon="Download"></i><span id="exportLabel">下载已选改动清单</span></button>
+        <p id="cadNext" hidden>在 CAD 打开对应项目，输入 <code>DWGWTAPPLY</code>。选择刚下载的清单，创建工作副本。</p>
+        <p id="exportHint">只下载清单，回 CAD 创建副本。</p>
+      </footer>
+    </section>
+  </aside>
+</main>
+<dialog id="confirm"><h2 id="ask"></h2><p id="details"></p><div class="dialogButtons"><button id="no">取消</button><button class="primary" id="yes">继续</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="set-snapshot">null</script>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+{
+  "Code": "p0002",
+  "Format": "plotnib/window-review/1",
+  "LinkHead": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "Mode": "links",
+  "ProjectId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "ReadOnly": true,
+  "Rows": [
+    {
+      "PlanName": "plan.dwg",
+      "FrontName": "elevation.dwg",
+      "PlanHandle": "A1",
+      "FrontHandle": "A1",
+      "PlanLabel": "C1",
+      "FrontLabel": "C1_E",
+      "Status": "conflict",
+      "Reason": "同一扇窗从 1500 分别改到 1800、1700。",
+      "Scope": "L1/south",
+      "Link": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "Plan": {
+        "Left": 1500,
+        "Right": 3300,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "Front": {
+        "Left": 1500,
+        "Right": 3200,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "OldPlan": {
+        "Left": 1500,
+        "Right": 3000,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "OldFront": {
+        "Left": 1500,
+        "Right": 3000,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "Stale": true,
+      "PlanAxis": {
+        "X": 0,
+        "Y": 0,
+        "Degrees": 0
+      },
+      "FrontAxis": {
+        "X": 10000,
+        "Y": 900,
+        "Degrees": 0
+      },
+      "Inherited": false,
+      "SourceHeadId": null
+    },
+    {
+      "PlanName": "plan.dwg",
+      "FrontName": "elevation.dwg",
+      "PlanHandle": "A2",
+      "FrontHandle": "B2",
+      "PlanLabel": "C1",
+      "FrontLabel": "C1_E",
+      "Status": "boundary",
+      "Reason": "仅核对窗边，分格待核。",
+      "Scope": "L1/south",
+      "Link": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "Plan": {
+        "Left": 4500,
+        "Right": 6000,
+        "Divisions": null
+      },
+      "Front": {
+        "Left": 4500,
+        "Right": 6000,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "OldPlan": {
+        "Left": 4500,
+        "Right": 6000,
+        "Divisions": null
+      },
+      "OldFront": {
+        "Left": 4500,
+        "Right": 6000,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "Stale": false,
+      "PlanAxis": {
+        "X": 0,
+        "Y": 0,
+        "Degrees": 0
+      },
+      "FrontAxis": {
+        "X": 10000,
+        "Y": 900,
+        "Degrees": 0
+      },
+      "Inherited": true,
+      "SourceHeadId": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    {
+      "PlanName": "plan.dwg",
+      "FrontName": "elevation.dwg",
+      "PlanHandle": "A3",
+      "FrontHandle": "B3",
+      "PlanLabel": "C1",
+      "FrontLabel": "C1_E",
+      "Status": "current",
+      "Reason": "已核对。",
+      "Scope": "L1/south",
+      "Link": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "Plan": {
+        "Left": 7500,
+        "Right": 9000,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "Front": {
+        "Left": 7500,
+        "Right": 9000,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "OldPlan": {
+        "Left": 7500,
+        "Right": 9000,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "OldFront": {
+        "Left": 7500,
+        "Right": 9000,
+        "Divisions": [
+          0.5
+        ]
+      },
+      "Stale": false,
+      "PlanAxis": {
+        "X": 0,
+        "Y": 0,
+        "Degrees": 0
+      },
+      "FrontAxis": {
+        "X": 10000,
+        "Y": 900,
+        "Degrees": 0
+      },
+      "Inherited": false,
+      "SourceHeadId": null
+    }
+  ],
+  "Sheets": [
+    {
+      "Key": "plan.dwg",
+      "Value": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Key": "elevation.dwg",
+      "Value": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "Warnings": []
+}

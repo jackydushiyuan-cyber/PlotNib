@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>五图起步 · PlotNib</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="bar">
+  <span class="brand"><i data-glyph="Layers"></i>PlotNib</span><span class="product">五图起步</span>
+  <span class="offline"><i data-glyph="CloudOff"></i>本机离线</span>
+</div></header>
+<main>
+  <div class="heading">
+    <div><h1>五层办公楼</h1><p>修改参数后，切换图纸查看变化。满意后导出 CAD 参数。</p></div>
+    <div class="actions">
+      <button id="load"><i data-glyph="FileUp"></i>导入参数</button>
+      <input id="brief" type="file" accept=".json,application/json" hidden aria-label="选择参数 JSON">
+      <button id="save" class="primary"><i data-glyph="Download"></i>导出 CAD 参数</button>
+    </div>
+  </div>
+  <div id="message" role="status" aria-live="polite" hidden></div>
+  <div class="work">
+    <section class="inspector" aria-labelledby="params">
+      <div class="section-head"><h2 id="params">方案参数</h2>
+        <button id="reset" class="small"><i data-glyph="RotateCcw"></i>重置</button>
+      </div>
+      <div id="fields"></div>
+      <section id="rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">关联规范</h2>
+        <div class="spec-actions">
+          <button id="import-spec"><i data-glyph="FolderOpen"></i><span>导入规范项目</span></button>
+          <button id="clear" aria-label="移除关联规范" title="移除关联规范" hidden><i data-glyph="X"></i></button>
+          <input id="spec" type="file" accept=".json,application/json" hidden aria-label="选择规范工作台项目 JSON">
+        </div>
+        <p id="spec-hint">可跳过。这里只参考已核实的窗宽条文。</p>
+        <div id="terms" hidden>
+          <input id="filter" type="search" maxlength="80" placeholder="按名称或条号筛选" aria-label="筛选窗宽条件">
+          <div id="term-list"></div><p id="count"></p>
+          <div id="decision" aria-live="polite"></div>
+        </div>
+      </section>
+      <dl class="metrics" aria-live="polite">
+        <div><dt>屋面标高</dt><dd id="roof"></dd></div>
+        <div><dt>每级踏步高</dt><dd id="rise"></dd></div>
+      </dl>
+    </section>
+    <section class="viewer" aria-label="五张草图预览">
+      <nav role="tablist" aria-label="查看图纸" id="tabs"></nav>
+      <div id="paper" role="tabpanel" tabindex="0" aria-describedby="nav-help">
+        <svg id="drawing" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+        <span id="nav-help" class="sr">放大后拖动或按方向键平移。加号、减号缩放，数字 0 恢复全图。</span>
+      </div>
+      <div class="caption">
+        <div class="drawing-name"><strong id="sheet-title"></strong><span>单位 mm</span></div>
+        <div class="tools" role="group" aria-label="视图工具">
+          <button id="minus" title="缩小" aria-label="缩小"><i data-glyph="Minus"></i></button>
+          <button id="plus" title="放大" aria-label="放大"><i data-glyph="Plus"></i></button>
+          <button id="fit" title="适合窗口" aria-label="适合窗口"><i data-glyph="Scan"></i></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>生成教学草图时，在 CAD 中输入 <code>DWGOFFICE</code>，选择刚导出的 <code>office-brief.json</code>。</footer>
+</main>
+<noscript>请启用本地浏览器脚本后重新打开。</noscript>
+<script type="text/plain" id="licenses">@@LICENSE@@</script>
+<script>@@JS@@</script>
+</body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>方案推敲 · PlotNib</title><style>@@STYLE@@</style></head>
+<body>
+<header><div class="container row">
+  <div class="brand"><i data-icon="Layers"></i>PlotNib</div><span class="division">方案推敲</span>
+  <div class="spacer"></div><span class="local"><i data-icon="CloudOff"></i>仅在本机</span>
+  <button id="versions"><i data-icon="History"></i>方案记录 <span id="count"></span></button>
+  <button id="import"><i data-icon="FileUp"></i>导入</button>
+  <button id="export" class="primary"><i data-icon="Download"></i>导出 CAD 参数</button>
+</div></header>
+<main class="container">
+ <div class="heading row"><div><span class="eyebrow">01 &nbsp; / &nbsp; OFFICE STUDY</span><h1>五层办公楼<span id="headline"></span></h1></div>
+ <div class="mode"><button id="photo" aria-pressed="true"><i data-icon="Eye"></i>意向图</button><button id="draft" aria-pressed="false"><i data-icon="Ruler"></i>五图预览</button></div></div>
+ <div class="layout">
+   <section class="stage">
+    <div class="visual">
+     <div id="imageArea"><div id="picture"><img id="reference" alt="设计参考图，默认左侧为 A 居中入口，右侧为 B 偏置入口" src="data:image/png;base64,@@IMAGE@@" draggable="false"><div id="pins"></div></div></div>
+     <div class="row strip" id="imageTools"><span id="imageName">AI 意向图 · 仅作参考</span><span class="spacer"></span>
+      <button class="flat" id="sample" hidden>还原示例</button>
+      <button class="flat" id="render"><i data-icon="Sparkles"></i>生成效果图</button>
+      <button class="flat" id="upload"><i data-icon="FileUp"></i>换图</button>
+      <button id="mark" aria-pressed="false"><i data-icon="Crosshair"></i>标记位置</button>
+     </div>
+     <div id="sheets" hidden>
+      <nav id="tabs" role="tablist" aria-label="预览图纸"></nav>
+      <div id="paper" role="tabpanel" tabindex="0"><svg id="drawing" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div>
+      <div class="row strip"><span id="sheet-title"></span><span class="units">mm</span><span class="spacer"></span>
+      <button class="flat" id="outline"><i data-icon="Download"></i>导出线稿</button>
+      <button id="minus" title="缩小" aria-label="缩小"><i data-icon="Minus"></i></button><button id="plus" title="放大" aria-label="放大"><i data-icon="Plus"></i></button><button id="fit" title="全图" aria-label="全图"><i data-icon="Scan"></i></button></div>
+     </div>
+    </div>
+    <div class="row choices"><h2>备选方案</h2><span class="spacer"></span><label>种子 <input id="seed" maxlength="32" value="2608"></label>
+     <button class="flat" id="shuffle" aria-label="随机种子" title="使用随机种子生成"><i data-icon="RotateCcw"></i>换一组</button>
+     <button id="generate">按种子生成</button></div>
+    <div id="options"></div>
+   </section>
+   <aside>
+    <div class="side-tabs"><button id="paramsTab" aria-pressed="true">设计参数</button><button id="aiTab" aria-pressed="false"><i data-icon="Sparkles"></i>与 AI 推敲</button></div>
+    <section id="params">
+     <div class="row sub"><h2>立面与入口</h2><span class="spacer"></span><span>单位 mm</span></div>
+     <div id="facade"></div>
+     <div class="row sub"><h2>基本尺寸</h2><span class="spacer"></span><span id="height"></span></div>
+     <div id="dimensions"></div>
+     <p id="provenance"></p>
+     <p class="help">点击锁图标固定条件。切换备选、重新生成和导入 AI 建议时，都保留锁定值。</p>
+     <div class="row bottom"><button id="save"><i data-icon="Plus"></i>留存方案</button><button class="primary" id="toAI">提修改意见 <i data-icon="ChevronRight"></i></button></div>
+    </section>
+    <section id="assistant" hidden>
+     <h2>把想法交给助手</h2>
+     <label for="note">修改意见</label>
+     <textarea id="note" rows="3" maxlength="2000" placeholder="保留居中入口，参考 B 的宽雨棚和窗户组合。"></textarea>
+     <div id="notes"></div>
+     <div class="row"><button id="copyTask" class="primary"><i data-icon="Copy"></i>复制任务</button><button id="downloadTask" title="只含参数、标记和图片摘要">下载任务</button></div>
+     <p class="help">发给能看图的助手，并另外附上参考图。想生成新效果图，可<a href="#" id="prompt">复制生图提示词</a>，配合导出的立面线稿使用。</p>
+     <div class="row"><label for="response">助手建议</label><span class="spacer"></span><button class="flat" id="example">填入示例</button></div>
+     <textarea id="response" rows="3" spellcheck="false" placeholder="粘贴助手返回的方案 JSON"></textarea>
+     <button id="preview" class="primary full">核对改动并预览</button>
+    </section>
+    <section id="pending" hidden></section>
+   </aside>
+ </div>
+ <footer>教学草图 &nbsp; / &nbsp; PlotNib　·　意向图不随参数更新，实际图形请看五图预览。图纸须另行审查。</footer>
+</main>
+<input type="file" id="file" accept=".json,application/json" hidden><input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp" hidden>
+<dialog id="modal"><div class="row"><h2 id="dialogTitle"></h2><span class="spacer"></span><button class="flat" id="close" aria-label="关闭"><i data-icon="X"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请在启用 JavaScript 的浏览器中打开此文件。</noscript>
+<script type="text/plain" id="licenses">@@LICENSE@@</script><script>@@JS@@</script></body></html>

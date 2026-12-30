@@ -1,0 +1,46 @@
+name: Windows regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-regression-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  no-cad:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The hosted image includes x64 Python, Node.js and .NET Framework.
+      - name: Check preinstalled runtimes
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node -e "console.log(process.version); if (parseInt(process.versions.node, 10) < 20) process.exit(1)"
+          if ($LASTEXITCODE -ne 0) { throw 'Node.js 20+ required.' }
+          python -I -B -c "import sqlite3, sys; print(sys.version, sqlite3.sqlite_version); sys.exit(0 if sys.version_info >= (3, 11) and all(hasattr(sqlite3.Connection, n) for n in ['serialize', 'deserialize']) else 1)"
+          if ($LASTEXITCODE -ne 0) { throw 'Python 3.11+ with SQLite serialization required.' }
+          if (-not (Test-Path "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe")) { throw 'Missing x64 .NET Framework compiler.' }
+
+      - name: Run regression without AutoCAD
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $python = (Get-Command python.exe -CommandType Application | Select-Object -First 1).Source
+          ./tests/regression.ps1 -Python $python
+          $result = Get-Content -LiteralPath ./build/regression.json -Raw -Encoding utf8 | ConvertFrom-Json
+          if ($result.status -ne 'passed' -or $result.suites.Count -lt 1) { throw 'Incomplete regression report.' }
+          Write-Host "Passed $($result.suites.Count) suites."
