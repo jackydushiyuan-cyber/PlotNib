@@ -68,16 +68,27 @@ def check_console(text, report):
         raise RuntimeError(f"AutoLISP or unknown command failure in {report} at line {line}")
 
 
+def verify_identity(text, expected):
+    versions = re.findall(r"\bPN_BUILD ([0-9.]+) (core|desktop)\b", text)
+    hashes = re.findall(r"\bPN_SHA256 ([a-f0-9]{64})\b", text)
+    check(versions == [(VERSION + ".0", "core")] and hashes == [expected],
+          "Loaded DLL differs from candidate or could not be identified")
+
+
 def run(console, dwg, phase, commands, loader=None):
     # Static commands only. No changes to the installation or security preferences.
     script = dwg.parent / (phase + ".scr")
     report = script.with_suffix(".log")
-    lines = [loader or LOAD, *commands, "_.QUIT", "_Yes", ""]
+    expected = os.getenv("PLOTNIB_TEST_DLL_SHA256")
+    lines = [loader or LOAD, *(["PLOTNIBBUILD"] if expected else []), *commands, "_.QUIT", "_Yes", ""]
     with script.open("xb") as stream:
         stream.write("\r\n".join(lines).encode("mbcs", "strict"))
     result = run_console([console, "/i", dwg, "/s", script], report)
     check(result.returncode == 0, "Core Console failed. See " + str(report))
     check_console(result.text, report)
+    if expected:
+        verify_identity(result.text, expected)
+        print("VERIFIED_HOST", result.pid, result.cleanup, flush=True)
     return result.text
 
 

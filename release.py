@@ -34,7 +34,7 @@ def group(prefix, words):
 # Do not glob the workspace into either package. Keep untracked diagrams, account
 # data, experiments, personal editions of the workbench and SDKs outside both.
 COMMON = [
-    'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md', 'CONTRIBUTING.md',
+    'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md', 'CONTRIBUTING.md', 'SIGNING.md', 'QUALIFICATION.md',
     *group('tools/live/', '''live.py assistants.py model_api.py models.md ideas.js ideas.css research.py research.js research.css jobs.py cad_edit.py cad_live.cs Publish.cs
                              design.py course.py course_draw.py course_check.py course_scan.py course_package.py
                              course-ui.js course.css native_route.py native_build.py native_finish.py native-guide.md design.template design.md panel.js panel.css README.md'''),
@@ -52,6 +52,8 @@ COMMON = [
                        window-review/bridge.py window-review/README.md trial/trial.py trial/README.md'''),
 ]
 SOURCE = [
+    'tools/qualify.py', 'tools/signing.ps1', 'tests/test_qualification.py',
+    'tests/signing_probe.ps1', 'tests/installer/real.ps1',
     *group('.github/', 'workflows/windows.yml ISSUE_TEMPLATE/bug.yml ISSUE_TEMPLATE/feature.yml PULL_REQUEST_TEMPLATE.md'),
     'tools/live/Start.cs', 'tests/live_design.py', 'tests/live_design.cjs', 'tests/live_panel.cjs',
     'tests/test_course.py', 'tests/live_course.cjs', 'tests/test_sampling.py', 'tests/live_ideas.cjs',
@@ -302,7 +304,7 @@ def pdf_runtime(data,times):
         times[dest]=zipfile.ZipInfo.from_file(pkg.locate_file(k)).date_time
 
 
-def portable(folder, source, binary, embedded, with_pdf=False):
+def portable(folder, source, binary, embedded, with_pdf=False, launchers=None):
     # Keep the interpreter separate from AutoCAD. The release command never
     # downloads a runtime and never executes a compiler supplied by the input ZIP.
     blob = embedded.read_bytes()
@@ -321,6 +323,17 @@ def portable(folder, source, binary, embedded, with_pdf=False):
             'Incomplete embedded runtime')
     if with_pdf:
         pdf_runtime(data,times)
+    if launchers is None:
+        launchers = build_launchers(folder, source)
+    require(set(launchers) == {'PlotNib.exe', 'PlotNibAssistant.exe'}, 'Missing or unexpected launcher')
+    data.update(launchers)
+    for name in launchers:
+        times[name] = zipfile.ZipInfo.from_file(folder/name).date_time
+    return archive(folder, 'Windows-x64-portable', data, times)
+
+
+def build_launchers(folder, source):
+    data = {}
     # Build directly from the checked source bytes to keep the tested source
     # and compilation input identical. Compile outside the working copy.
     code = folder/'Launcher.cs'
@@ -334,7 +347,6 @@ def portable(folder, source, binary, embedded, with_pdf=False):
                     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
                     '/out:'+str(exe), str(code), str(metadata)], cwd=folder, check=True, timeout=90)
     data[exe.name] = exe.read_bytes()
-    times[exe.name] = zipfile.ZipInfo.from_file(exe).date_time
     require(data[exe.name].startswith(b'MZ'), 'Invalid Windows launcher')
     code.write_bytes(source['tools/live/Start.cs'])
     exe=folder/(BRAND+'.exe')
@@ -342,9 +354,8 @@ def portable(folder, source, binary, embedded, with_pdf=False):
                     '/reference:System.Windows.Forms.dll','/reference:System.Drawing.dll',
                     '/out:'+str(exe),str(code),str(metadata)],cwd=folder,check=True,timeout=90)
     data[exe.name] = exe.read_bytes()
-    times[exe.name] = zipfile.ZipInfo.from_file(exe).date_time
     require(data[exe.name].startswith(b'MZ'), 'Invalid live launcher')
-    return archive(folder, 'Windows-x64-portable', data, times)
+    return data
 
 
 def archive(folder, kind, data, times=None):

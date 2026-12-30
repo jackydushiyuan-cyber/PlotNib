@@ -213,6 +213,19 @@ namespace PlotNib {
         public static void Print(Document d,Revision r){
             Say(d,r.Code+"   "+r.LocalTime+"   "+r.Action+"   "+r.Note+"   "+r.Sha256.Substring(0,12));
         }
+        // Verify the module selected by AutoCAD, including on machines with an older bundle.
+        [CommandMethod("PLOTNIBBUILD")]
+        public static void BuildIdentity(){
+            var assembly=typeof(Commands).Assembly;
+            try{
+                using(var hash=System.Security.Cryptography.SHA256.Create())
+                using(var stream=File.OpenRead(assembly.Location)){
+                    var digest=BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
+                    Say(Current,"PN_BUILD "+assembly.GetName().Version+" "+(Desktop?"desktop":"core")+
+                        "\nPN_SHA256 "+digest);
+                }
+            }catch(Exception ex){Say(Current,"PN_BUILD_ERROR "+ex.Message);}
+        }
         [CommandMethod("PLOTNIB",CommandFlags.Session)]
         public static void Team(){
             if(!Desktop){Say(Current,"无界面宿主仅列出记录。请在 AutoCAD 桌面版打开面板。");Versions();return;}

@@ -6,6 +6,8 @@
 
 [下载离线演示](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.14.0/PlotNib-0.14.0-Demo.zip) · [下载 Windows 便携版](https://github.com/jackydushiyuan-cyber/PlotNib/releases/download/v0.14.0/PlotNib-0.14.0-Windows-x64-portable.zip) · [全部文件与 SHA-256](https://github.com/jackydushiyuan-cyber/PlotNib/releases/tag/v0.14.0) · [贡献指南](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
 
+**开发分支 0.15.0** 正在验证安装包和真实 CAD 加载。上方下载仍指向公开预览 0.14.0。可在新版 CAD 插件中运行 `PLOTNIBBUILD` 查看实际模块版本和 SHA-256。参阅[本机验收](QUALIFICATION.md)和 [Code signing policy](SIGNING.md)。
+
 ## 第一次试用
 
 **没有 AutoCAD 也可以先看改图效果。** 把演示包完整解压，用电脑浏览器打开 `first-steps.html`。点「预览示例改动」，对照平面和剖面中的房名。只选用跨图改名，跳过移动桌椅，看看自己的清单里还剩哪些修改。整个练习离线运行，无需账号，不会写入 DWG。

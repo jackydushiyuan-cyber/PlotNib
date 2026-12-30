@@ -73,6 +73,7 @@ print('Regression interpreter: Python', sys.version.split()[0], 'SQLite', sqlite
     $env:TEMP = $out
     $env:TMP = $out
     Invoke-RegressionSuite 'History and projects' { & "$root/build.ps1" -TestsOnly }
+    Invoke-RegressionSuite 'Candidate provenance and signing boundaries' { & $Python -I -B -X utf8 "$root/tests/test_qualification.py" }
     Invoke-RegressionSuite 'Live design and revisions' { & $Python -I -B -X utf8 "$root/tests/live_design.py" }
     Invoke-RegressionSuite 'Model sampling and project-specific proposals' { & $Python -I -B -X utf8 "$root/tests/test_sampling.py" }
     Invoke-RegressionSuite 'Compact requests and on-demand references' { & $Python -I -B -X utf8 "$root/tests/test_light.py" }
