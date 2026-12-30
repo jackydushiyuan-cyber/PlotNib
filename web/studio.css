@@ -1,5 +1,16 @@
 .studio #work{grid-template-columns:clamp(246px,21vw,340px) minmax(0,1fr) clamp(238px,19vw,310px);grid-template-rows:minmax(0,1fr);min-height:0}
 .studio .mast h1{display:block}.studio .offline{display:flex}
+.studioModes{display:flex;gap:2px;border-radius:7px;padding:3px;background:#edf1f7;white-space:nowrap}
+.studioModes button{font-size:14px;color:var(--soft);padding:5px 12px}
+.studioModes button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1a345128;font-weight:600;color:#1244bd}
+.studio .surface{position:relative;overflow:hidden}
+.cadImage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;display:grid;place-items:center;background:#202830}
+.cadImage:active{cursor:grabbing}
+.cadImage img{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.cadHint{z-index:1;color:white;padding:15px;max-width:330px;text-align:center;font-size:15px}
+.nativeStatus{font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.studioModes button{font-size:13px;padding:5px 7px}.studio .mast{gap:6px}.studio .offline{font-size:11px}}
+@media(max-width:440px){.studio .mast .logo b{display:none}.nativeStatus{font-size:12px}}
 .studioBadge,.studioKicker{font-size:13px;font-weight:600;color:#345786}
 .studioBadge{background:#edf3ff;padding:4px 10px;border-radius:5px}
 .studio #work nav,.studio #work aside{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:white}

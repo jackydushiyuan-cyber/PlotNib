@@ -45,6 +45,7 @@ async function studioTools(api,badge){
     ['find_objects','Find visible labels, blocks, layers or #HANDLE. Multiple matches require user disambiguation.',{query:string},['query'],api.search],
     ['focus_issue','Highlight an issue by id in the webpage. Does not change CAD.',{id:string},['id'],api.issue],
     ['focus_object','Zoom to a visible handle in this webpage. Optionally require a matching drawing and layout. Does not change CAD.',{handle:string,drawing:string,layout:string},['handle'],api.object],
+    ['show_cad_view','Display the active AutoCAD native preview in the sidebar. Return its status, never the image or drawing contents.',{},[],api.native],
     ['show_drawing','Return the preview to the full drawing and clear webpage selection.',{},[],api.fit]
   ];
   try{
@@ -79,6 +80,14 @@ function startStudio(model){
   by('title').textContent=drawing;by('title').title=drawing;
   by('ver').textContent=layout==='Model'?'模型':layout;
   const statusText=el('span','studioContext'),reset=button('全图',()=>fit(),'','Scan');
+  const nativeImage=el('img'),nativePane=el('div','cadImage'),note=el('span','cadHint');
+  const refresh=button('刷新',()=>showNative(true),'','Locate'),switcher=el('div','studioModes');
+  const showReal=button('CAD 原图',()=>showNative(true)),showIndex=button('图元快查',()=>setMode(false));
+  const nativeStatus=el('span','nativeStatus');
+  switcher.append(showReal,showIndex);header.querySelector('h1').replaceWith(switcher);
+  nativeImage.alt='由 AutoCAD 生成的当前视图';nativeImage.draggable=false;nativeImage.hidden=true;
+  nativePane.hidden=true;nativePane.append(nativeImage,note);
+  let native=false,waiting=false,stamp='',lastError='',scale=1,tx=0,ty=0,drag=null,sequence=0;
   document.querySelector('.status').replaceChildren(statusText,reset);
   by('viewer').setAttribute('aria-label','图纸预览');
   const input=el('input');input.type='search';input.placeholder='文字、图层或 #编号';input.maxLength=256;
@@ -96,22 +105,82 @@ function startStudio(model){
   side.replaceChildren(detail,cad);
   const frame=el('div','surface active'),canvas=el('canvas');
   canvas.tabIndex=0;canvas.setAttribute('aria-label','点选对象，滚轮缩放，拖动平移，双击显示全图');
-  frame.append(canvas);by('surfaces').replaceChildren(frame);
+  frame.append(canvas,nativePane);by('surfaces').replaceChildren(frame);
   by('work').hidden=false;by('loading').hidden=true;
   let current=null,index=-1,shown=[],busy=false,revision=0,limit=50,programmatic=false;
   const view=new SetCanvas(canvas,op=>{
-    if(op==='paint')by('zoom').textContent=view.percent()+'%';
+    if(op==='paint'&&!native)by('zoom').textContent=view.percent()+'%';
     if(op==='select'&&!programmatic){
       current=null;message.textContent='';renderDetail();
       history.replaceState(null,'',location.pathname+(view.selected.size===1?'#handle='+[...view.selected][0]:''));
     }
   });
   view.mount(sheet);view.fit();
-  by('minus').onclick=()=>view.zoom(1/1.35);by('plus').onclick=()=>view.zoom(1.35);
-  by('fit').onclick=()=>fit();
-  const identity=()=>({drawing,layout,selection:[...view.selected],zoom:view.percent(),issue:current?.id||null});
+  function transform(){
+    const limX=nativePane.clientWidth*(scale-1)/2,limY=nativePane.clientHeight*(scale-1)/2;
+    tx=Math.max(-limX,Math.min(limX,tx));ty=Math.max(-limY,Math.min(limY,ty));
+    nativeImage.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
+    if(native)by('zoom').textContent=Math.round(scale*100)+'%';
+  }
+  function zoom(k,x=0,y=0){
+    if(!native){view.zoom(k);return;}
+    const old=scale;scale=Math.min(12,Math.max(1,scale*k));tx=x+(tx-x)*scale/old;ty=y+(ty-y)*scale/old;transform();
+  }
+  function resetImage(){scale=1;tx=ty=0;transform();}
+  nativePane.onwheel=e=>{
+    e.preventDefault();const b=nativePane.getBoundingClientRect();
+    zoom(e.deltaY>0?.84:1.2,e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2);
+  };
+  nativePane.onpointerdown=e=>{nativePane.setPointerCapture(e.pointerId);drag=[e.clientX-tx,e.clientY-ty];};
+  nativePane.onpointermove=e=>{if(drag){tx=e.clientX-drag[0];ty=e.clientY-drag[1];transform();}};
+  nativePane.onlostpointercapture=()=>{drag=null;};nativePane.ondblclick=resetImage;
+  by('minus').onclick=()=>zoom(1/1.35);by('plus').onclick=()=>zoom(1.35);
+  by('fit').onclick=()=>native?resetImage():fit();
+  const identity=()=>({drawing,layout,selection:[...view.selected],zoom:native?Math.round(scale*100):view.percent(),issue:current?.id||null,
+    display:native?'cad':'vector',frame:native?stamp||null:null,frameError:native?lastError||null:null});
   const fail=(code,why)=>{message.textContent=why;return {ok:false,code,message:why,...identity()};};
   const state=()=>({ok:true,...identity(),snapshot:model.raw.project,visible:objects.length,incomplete:sheet.doc.incomplete||0,issues:issues.length});
+  function setMode(real){
+    native=real;nativePane.hidden=!real;
+    showReal.setAttribute('aria-pressed',String(real));showIndex.setAttribute('aria-pressed',String(!real));
+    canvas.style.visibility=real?'hidden':'visible';
+    document.querySelector('.status').replaceChildren(...(real?[nativeStatus,refresh]:[statusText,reset]));
+    if(!real){by('zoom').textContent=view.percent()+'%';view.request();}
+    else transform();
+  }
+  async function showNative(force=false){
+    if(waiting){if(force)setMode(true);return {...state(),ok:false,code:'pending'};}
+    if(force){setMode(true);resetImage();}
+    if(!native||document.hidden||busy&&!force)return state();
+    waiting=true;const serial=sequence;
+    if(!stamp){note.hidden=false;note.textContent='正在读取 AutoCAD 视图…';}
+    try{
+      const r=await post('frame',force?{}:{'X-PlotNib-Frame':stamp});
+      if(serial!==sequence)return state();
+      if(!r.ok){
+        lastError=r.code;nativeStatus.textContent='更新暂停';
+        if(r.code==='small_view'&&stamp){
+          nativeStatus.textContent='保留上次画面 · 请恢复 CAD 窗口';
+          note.hidden=true;
+        }else if(r.code!=='busy'||!stamp){
+          nativeImage.hidden=true;stamp='';note.hidden=false;note.textContent=r.message;
+        }
+        return {...state(),ok:false,code:r.code};
+      }
+      if(r.image){
+        const src='data:image/png;base64,'+r.image,img=new Image();img.src=src;await img.decode();
+        if(serial!==sequence)return state();
+        nativeImage.src=src;nativeImage.hidden=false;stamp=r.stamp;resetImage();
+      }
+      lastError='';note.hidden=true;
+      nativeStatus.textContent='跟随 CAD 视图 · '+nativeImage.naturalWidth+' × '+nativeImage.naturalHeight;
+      return state();
+    }catch{
+      lastError='offline';nativeStatus.textContent='同步中断';note.hidden=false;
+      note.textContent='无法更新视图，请在 CAD 重新运行 PLOTNIB。';
+      nativeImage.hidden=true;stamp='';return {...state(),ok:false,code:lastError};
+    }finally{waiting=false;}
+  }
   function renderDetail(){
     revision++;
     const rows=view.selectedRows(),first=rows[0],n=rows.length;
@@ -119,7 +188,7 @@ function startStudio(model){
     locate.disabled=busy||n!==1;read.disabled=busy;
     detail.replaceChildren(el('span','studioKicker',current?(current.info?'提示':'待核对'):'当前选择'),
       el('h2','',current?.kind||(n===1?'图元 #'+first.h:n?n+' 个图元':'浏览全图')));
-    if(!n)detail.append(el('p','',objects.length?'点选检查结果或图中对象，查看详情并在 CAD 中定位。':'当前空间暂无可预览对象。'));
+    if(!n)detail.append(el('p','',objects.length?'在 CAD 中缩放，原图会跟随更新。点选检查项，或切到图元快查再选对象。':'当前空间没有可检索的图元，请查看 CAD 原图。'));
     if(n){
       const ids=el('div','studioIds');
       for(const row of rows.slice(0,32)){
@@ -135,13 +204,14 @@ function startStudio(model){
     }
     if(current)detail.append(el('p','',current.reason));
     if(n>32)detail.append(el('p','','仅列出前 32 个，请搜索编号查看其他对象。'));
-    if(layout!=='Model')detail.append(el('p','studioHint','当前只显示布局中的图元，视口内的内容请切到模型查看。'));
+    if(layout!=='Model')detail.append(el('p','studioHint','图元快查只检索图纸空间。查看视口内容请切到 CAD 原图。'));
     if(sheet.doc.incomplete)detail.append(el('p','studioHint',sheet.doc.incomplete+' 个对象预览不完整，请在 CAD 核对。'));
     detail.scrollTop=0;
     for(const b of results.children)b.setAttribute('aria-current',String(current?b.dataset.id===current.id:n===1&&b.dataset.id===first.h));
   }
   function select(ids,issue,remember=true){
     if(!ids.length||!ids.every(h=>sheet.visible(sheet.rows.get(h))))return fail('not_found','当前布局中找不到可见的目标。');
+    setMode(false);
     current=issue;message.textContent='';programmatic=true;
     try{view.select(ids);}finally{programmatic=false;}
     // Keep room context even for a small label. Full-sheet extents bound the padding.
@@ -153,7 +223,7 @@ function startStudio(model){
     return state();
   }
   function fit(){
-    view.select([]);view.fit();return state();
+    setMode(false);view.select([]);view.fit();return state();
   }
   function choose(i){
     if(!shown[i])return fail('not_found','没有这个检查结果。');
@@ -182,8 +252,8 @@ function startStudio(model){
     if(e.key==='Enter'&&shown.length===1)choose(0);
     if(e.key==='Escape'){input.value='';input.oninput();}
   };
-  async function post(route){
-    const r=await fetch(route,{method:'POST',headers:{'X-PlotNib':'studio'},signal:AbortSignal.timeout(10500)});
+  async function post(route,extra={}){
+    const r=await fetch(route,{method:'POST',headers:{'X-PlotNib':'studio',...extra},signal:AbortSignal.timeout(10500)});
     if(!r.ok)throw Error('offline');return r.json();
   }
   async function cadState(){
@@ -197,7 +267,7 @@ function startStudio(model){
       const r=await (toCad?post('locate/'+h):cadState());
       if(serial!==revision)return;
       if(!r.ok)message.textContent=r.message;
-      else if(toCad)message.textContent='CAD 已定位到 #'+h+'。';
+      else if(toCad){message.textContent='CAD 已定位到 #'+h+'。';sequence++;stamp='';await showNative(true);}
       else if(!r.selection?.length)message.textContent='CAD 中没有可见选择。';
       else select(r.selection,null);
     }catch{message.textContent='连接已断开，请在 CAD 重新运行 PLOTNIB。';}
@@ -220,7 +290,11 @@ function startStudio(model){
     if(p.has('handle'))return showObject({handle:p.get('handle')});
     return fail('invalid_link','链接未指定有效目标。');
   }
-  renderList();renderDetail();fromLink();window.addEventListener('hashchange',fromLink);
+  renderList();renderDetail();setMode(false);
+  if(location.hash)fromLink();else showNative(true);
+  window.addEventListener('hashchange',fromLink);
+  setInterval(()=>{if(native&&!document.hidden&&!busy&&!waiting)showNative();},1600);
+  document.addEventListener('visibilitychange',()=>{if(native&&!document.hidden)showNative();});
   const heartbeat=async()=>{
     if(document.hidden)return;
     try{
@@ -235,6 +309,6 @@ function startStudio(model){
     state:async({readCad})=>readCad?{...state(),cad:await cadState()}:state(),
     list:()=>({total:issues.length,issues:issues.slice(0,100).map(i=>({...i,handles:i.handles.slice(0,32)}))}),
     search:({query})=>{const matches=search(query);return {total:matches.length,matches:matches.slice(0,50)};},
-    issue:({id})=>showIssue(id),object:showObject,fit
+    issue:({id})=>showIssue(id),object:showObject,fit,native:()=>showNative(true)
   },badge);
 }
