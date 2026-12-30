@@ -274,13 +274,25 @@ internal static class Probe {
             }
             if(box!=null){
                 Check(box.WordWrap&&box.ScrollBars==ScrollBars.Vertical&&box.Multiline&&box.Text==body,key+" complete wrapped confirmation");
-                int target=box.Text.IndexOf(paths["parent"],StringComparison.Ordinal);
-                int end=target+paths["parent"].Length-1;
+                // The completion dialog includes the generated subfolder. A short
+                // checkout can fit the parent on line 0 but wrap the child name.
+                string shown=kind=="complete"?Path.Combine(paths["parent"],"Office-Synthetic"):paths["parent"];
+                int target=box.Text.IndexOf(shown,StringComparison.Ordinal);
+                if(target<0)throw new InvalidDataException(key+" missing destination");
+                int end=target+shown.Length-1;
                 int first=box.GetLineFromCharIndex(target),last=box.GetLineFromCharIndex(end);
                 var where=box.GetPositionFromCharIndex(target);
                 var line=TextRenderer.MeasureText("国",box.Font).Height;
                 Check(first==0&&where.Y+line<=box.ClientSize.Height,key+" target begins in viewport");
-                Check(last>first||TextRenderer.MeasureText(paths["parent"],box.Font).Width<=box.ClientSize.Width,key+" long path wraps");
+                // Measure the actual edit-control layout. TextRenderer adds padding
+                // and handles ampersands as mnemonics by default.
+                var tail=box.GetPositionFromCharIndex(end);
+                var caret=box.GetPositionFromCharIndex(end+1);
+                Check(tail.X>=0&&tail.X<box.ClientSize.Width&&caret.X>=0&&caret.X<=box.ClientSize.Width,
+                    key+" destination ends within text area");
+                Check(last>=first&&(last>first||tail.X>where.X),key+" destination laid out in full");
+                if(mode.StartsWith("min")||mode.StartsWith("small"))
+                    Check(last>first,key+" long path wraps in narrow dialog");
                 Check(box.Parent.ClientRectangle.Contains(box.Bounds)&&box.ClientSize.Height>=line,key+" confirmation is readable");
                 Console.WriteLine("{0} target lines={1}-{2}, viewport={3}",key,first,last,box.ClientSize);
             }

@@ -173,7 +173,14 @@ async function run(browser,width,height){
     assert.match(await read('#details'),/plan\.dwg/);assert.match(await read('#details'),/section\.dwg/);
     const trial=await capture('#yes','trial');assert(await q('#cadNext').isVisible());
     assert(await q('#exportHint').isHidden());
-    assert.equal(sha(trial),'ce1d2fa797258238cd7fcf1650948f4fc46f06684da1333f7cf3d9453ac06601');
+    const plan=JSON.parse(trial);
+    assert.equal(plan.format,'plotnib/trial/1');
+    assert.deepEqual(plan.drawings.map(d=>[d.sheet,d.plan.format,d.plan.operations]),[
+      ['plan.dwg','plotnib/1',[{op:'setText',handle:'D7',text:'LOBBY'},
+        {op:'move',handle:'203',by:[100,0]},{op:'move',handle:'204',by:[100,0]}]],
+      ['section.dwg','plotnib/1',[{op:'setText',handle:'B4',text:'LOBBY'}]]
+    ]);
+    assert.equal(sha(trial),'48ba7486d24623ce1a600cac191c9b4030f00b7085d4640847d3cb02db2e6f86');
     step='own assistant';
     await click('#giveAI');await q('#giveCopy:enabled').waitFor();await check(step);
     assert.equal(await q('[name=giveTask]:checked').inputValue(),'edits');
@@ -187,7 +194,14 @@ async function run(browser,width,height){
     await click('#giveCopy');const request=await p.evaluate(()=>window.localCopy);
     assert(request.includes('templates.edits')&&request.includes('第 2 条把桌椅一起向右移 100 毫米'));
     const packet=await capture('#giveFile','handoff');
-    assert.equal(sha(packet),'6f25a95c66dace09e6ee166869c67c4d979df1a689304942d81a7f0fb70acba7');
+    const handoff=JSON.parse(packet);
+    assert.equal(handoff.format,'plotnib/handoff/1');
+    assert.equal(handoff.selection.format,'plotnib/set-selection/1');
+    assert.equal(handoff.selection.snapshot,sha(fs.readFileSync(path.join(sample,'view.json'))));
+    assert.equal(handoff.selection.commentsSha256,sha(fs.readFileSync(path.join(sample,'comments.json'))));
+    assert.equal(handoff.selection.project,plan.project);
+    assert.deepEqual(handoff.templates.edits,{...edits,changes:[]});
+    assert.equal(sha(packet),'099c13d5b15857de37ad9561d252f6a803416b57b820e40e5687d635c97fff03');
     step='correct errors';
     await click('#giveIn');const input=q('#givePaste');
     const wrong=JSON.parse(result);wrong.changes[0].handle='D8';
